@@ -843,9 +843,9 @@ function renderScalingChart() {
       <text x="16" y="${h / 2}" text-anchor="middle" font-size="12" font-weight="700" transform="rotate(-90 16 ${h / 2})">Delay (ns)</text>
     </svg>
     <div class="chart-legend">
-      <span><span class="legend-dot" style="background:#ffc83e;"></span>idea3 (HGGCBA) — 3.67 ns @ 256b</span>
-      <span><span class="legend-dot" style="background:#22bfd7;"></span>idea11 (MECFA) — 5.85 ns @ 256b</span>
-      <span><span class="legend-dot" style="background:#f38469;"></span>idea93 (PWCFA) — 8.54 ns @ 256b</span>
+      <span><span class="legend-dot" style="background:#ffc83e;"></span>idea3 (HGGCBA) — ${findEntity('idea3').delay_256_ns.toFixed(2)} ns @ 256b</span>
+      <span><span class="legend-dot" style="background:#22bfd7;"></span>idea11 (MECFA) — ${findEntity('idea11').delay_256_ns.toFixed(2)} ns @ 256b</span>
+      <span><span class="legend-dot" style="background:#f38469;"></span>idea93 (PWCFA) — ${findEntity('idea93').delay_256_ns.toFixed(2)} ns @ 256b</span>
     </div>
   `;
 }

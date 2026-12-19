@@ -237,7 +237,7 @@
       "freq_512_mhz": 790.83,
       "power_512_mw": 0.546,
       "delay_512_ns": 1.2645,
-      "overview": "The `brent_kung_hybrid_adder` is a parameterized Verilog module implementing a Brent-Kung prefix tree adder with parameterized hybrid modes. This design extends the standard Brent-Kung adder by allowing different computation strategies for different parts of the prefix tree, enabling optimization for specific design goals such as area, speed, or power consumption.",
+      "overview": "The `brent_kung_hybrid_adder` is a parameterized Verilog module implementing a Sparse-4 Brent-Kung prefix tree paired with 4-bit dual-rail carry-select sum blocks (default HYBRID_MODE=1; HYBRID_MODE=0 selects pure Brent-Kung and HYBRID_MODE=2 selects Sparse-2 BK + 2-bit carry-select).",
       "characteristics": [
         "**Logic Depth**: 2\u00d7log\u2082(n) stages (log\u2082(n) forward + log\u2082(n) reverse) - same as standard Brent-Kung",
         "**Fanout**: Low - minimal wiring complexity",
@@ -1842,7 +1842,7 @@
       "freq_512_mhz": 910.33,
       "power_512_mw": 0.849,
       "delay_512_ns": 1.0985,
-      "overview": "The `knowles_adder` is a parameterized Verilog module implementing a Knowles prefix tree adder with parameterized fanout patterns. The Knowles adder family provides tradeoffs between wiring complexity and logic depth by allowing different fanout configurations at each stage. This implementation uses the Knowles [1,1,1,1] pattern, where each stage has fanout 1, creating a sparse tree that differs from both Kogge-Stone (high fanout) and Sklansky (moderate fanout) architectures.",
+      "overview": "The `knowles_adder` is a parameterized Verilog module implementing a minimum-depth Knowles [2,2,...,2,1] parallel-prefix tree adder. It preserves O(log2 n) logic depth with bounded lateral fanout 2 in upper stages and fanout 1 in the final stage, computing carries directly from [0, i] group prefixes and Cin.",
       "characteristics": [
         "**Logic Depth**: O(log\u2082 n) stages - same as Kogge-Stone and Sklansky",
         "**Fanout**: Low - fanout 1 at each stage (parameterized pattern)",
@@ -2072,7 +2072,7 @@
       "freq_512_mhz": 816.19,
       "power_512_mw": 0.495,
       "delay_512_ns": 1.2252,
-      "overview": "The `ladner_fischer_adder` is a parameterized Verilog module implementing a Ladner-Fischer prefix tree adder, which uses a hierarchical approach to reduce wiring complexity compared to Kogge-Stone while maintaining minimum logic depth. It achieves a good balance between area and speed, making it suitable for high-performance adders where both metrics are important.\n\n**Note**: In this implementation, the Ladner-Fischer adder uses a connection pattern similar to Kogge-Stone. The theoretical difference (reduced wiring complexity) is more apparent in optimized implementations with specific layout optimizations. Both achieve the same minimum logic depth of log\u2082(n) stages.",
+      "overview": "The `ladner_fischer_adder` is a parameterized Verilog module implementing an authentic (log2 n + 1)-stage Ladner-Fischer parallel-prefix tree: odd bit positions are resolved via a minimum-depth Sklansky prefix tree, followed by a single final even-bit fill stage to halve prefix cell count relative to full Sklansky/Kogge-Stone.",
       "characteristics": [
         "**Logic Depth**: O(log\u2082 n) stages - same as Kogge-Stone (minimum)",
         "**Fanout**: Moderate - lower than Kogge-Stone",
@@ -2300,7 +2300,7 @@
       "freq_512_mhz": 901.79,
       "power_512_mw": 0.478,
       "delay_512_ns": 1.1089,
-      "overview": "The `lynch_swartzlander_adder` is a parameterized Verilog module implementing a Lynch-Swartzlander Spanning Tree Adder (STA), which is a parallel prefix adder that achieves lower fanout than Kogge-Stone while maintaining the same minimum logic depth. The spanning tree structure reduces wiring congestion by using a more sparse connection pattern, making it ideal for applications where fanout reduction and routing are important concerns.",
+      "overview": "The `lynch_swartzlander_adder` is a parameterized Verilog module implementing a 4-bit Lynch-Swartzlander Spanning Tree Adder: 4-bit group generate/propagate signals feed a sparse block-level spanning-tree prefix network whose block carries drive local 4-bit carry-ripple closure.",
       "characteristics": [
         "**Logic Depth**: O(log\u2082 n) stages - same as Kogge-Stone (minimum)",
         "**Fanout**: Lower than Kogge-Stone - reduced electrical load",
@@ -2996,7 +2996,7 @@
       "freq_512_mhz": 791.58,
       "power_512_mw": 0.599,
       "delay_512_ns": 1.2633,
-      "overview": "The `sparse_kogge_stone_adder` is a parameterized Verilog module implementing a parameterized prefix tree adder that can operate in either dense (standard Kogge-Stone) or sparse mode. The dense mode provides maximum parallelism with full connectivity, while the sparse mode reduces wiring complexity by using exponential-distance connections, both maintaining minimum logic depth. This makes it ideal for comparing dense vs sparse implementations or optimizing for specific wiring constraints.",
+      "overview": "The `sparse_kogge_stone_adder` is a parameterized Verilog module implementing a Sparse-4 Kogge-Stone parallel-prefix network (default MODE=0) that computes group-boundary carries every S=4 bits and closes intra-group sums with 4-bit dual-rail carry-select blocks (MODE=1 selects dense Kogge-Stone).",
       "characteristics": [
         "**Logic Depth**: O(log\u2082 n) stages - minimum possible",
         "**Fanout**: High - maximum wiring",

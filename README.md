@@ -22,12 +22,12 @@
 
 ## TL;DR
 
-- **Synthesis & STA flow**: Matched-flow 45 nm Nangate45 (`Nangate45_typ.lib`) via Yosys/ABC + OpenSTA 3.1.0
+- **Synthesis & STA flow**: Matched-flow 45 nm Nangate45 (`Nangate45_typ.lib`) via Yosys 0.64/ABC + OpenSTA 3.1.0 (`10.0 fF` / `0.01 pF` output load)
 - **Classic Designs**: **29** parameterized classical adders across 7 bit widths (`8`, `16`, `32`, `64`, `128`, `256`, `512` bits; 29/29 OpenSTA pass)
 - **New Ideas**: **100** exact policy-driven adders (`idea1`–`idea100`) with **100/100** OpenSTA coverage across all 6 bit widths (`8`, `16`, `32`, `64`, `128`, `256` bits)
-- **Novelty & equivalence collapse**: **10** ideas classified `novel`; **50/100** undergo Yosys/ABC equivalence collapse (`1566.21 µm²` at 256-bit)
+- **Novelty & equivalence collapse**: **10** ideas classified `novel`; **78/100** undergo Yosys/ABC equivalence collapse (`1566.21 µm²` at 256-bit)
 - **256-bit New-Idea Pareto frontier**: `idea3` (HGGCBA), `idea23` (HTPEA), `idea11` (MECFA), and `idea22`
-- **Featured champions**: `idea3` (pre-ranked Joint #1, `3.6717 ns` / `272.35 MHz` @ 256b), `idea11` (Joint #4, `novel`, `5.8458 ns` @ 256b), and `idea93` (Joint #6, `novel`, `8.5429 ns` / `1566.21 µm²` @ 256b)
+- **Featured champions**: `idea3` (pre-ranked Joint #1, `3.6964 ns` / `270.53 MHz` @ 256b), `idea11` (Joint #4, `novel`, `5.8808 ns` @ 256b), and `idea93` (Joint #8, `novel`, `8.5678 ns` / `1566.21 µm²` @ 256b)
 - **Frontend stack**: Static HTML5, CSS3, and vanilla JavaScript (`index.html`, `design.html`, `idea.html`, `app.js`, `styles.css`, `.nojekyll`) deployed on GitHub Pages
 
 ## Table of contents
@@ -134,8 +134,8 @@ All website views are backed by [`data.json`](data.json), verified directly agai
 | Collection | Entries | Bit widths covered | Key verified highlights |
 | --- | --- | --- | --- |
 | `classical` | 29 | `8`, `16`, `32`, `64`, `128`, `256`, `512` (29/29) | Standardized Nangate45 + OpenSTA baselines, Mermaid diagrams, references |
-| `ideas` | 100 | `8`, `16`, `32`, `64`, `128`, `256` (100/100) | 10 `novel` ideas; 50 ABC-collapsed (`1566.21 µm²` @ 256b); 4 Pareto @ 256b |
-| `champions` | 3 | `8`–`256` | `idea3` (`3.6717 ns`), `idea11` (`5.8458 ns`), `idea93` (`8.5429 ns`) @ 256b |
+| `ideas` | 100 | `8`, `16`, `32`, `64`, `128`, `256` (100/100) | 10 `novel` ideas; 78 ABC-collapsed (`1566.21 µm²` @ 256b); 4 2-D Pareto @ 256b |
+| `champions` | 3 | `8`–`256` | `idea3` (`3.6964 ns`), `idea11` (`5.8808 ns`), `idea93` (`8.5678 ns`) @ 256b |
 | `keywords` | 5 groups | Corpus-wide (`idea1`–`idea100`) | 6 terms per category across Carry-Path, Control, Stateful, Local, Verification |
 
 ### JSON schema
@@ -147,13 +147,13 @@ All website views are backed by [`data.json`](data.json), verified directly agai
   "slug": "db_kogge_stone",
   "name": "Kogge Stone",
   "kind": "classical",
-  "area_512": 10528.28,
-  "freq_512_mhz": 50.23,
-  "delay_512_ns": 19.9066,
-  "power_512_mw": 0.885,
+  "area_512": 8293.35,
+  "freq_512_mhz": 755.8,
+  "delay_512_ns": 1.3231,
+  "power_512_mw": 0.843,
   "scaling": [
-    { "width": 8, "area": 70.49, "delay": 0.4817, "freq": 2075.98, "power": 0.0062, "cells": -1 },
-    { "width": 512, "area": 10528.28, "delay": 19.9066, "freq": 50.23, "power": 0.885, "cells": -1 }
+    { "width": 8, "area": 54.53, "delay": 0.3414, "freq": 2929.12, "power": 0.0065, "cells": 44 },
+    { "width": 512, "area": 8293.35, "delay": 1.3231, "freq": 755.8, "power": 0.843, "cells": 8059 }
   ]
 }
 ```
@@ -173,11 +173,11 @@ All website views are backed by [`data.json`](data.json), verified directly agai
   "pareto_256": true,
   "collapsed_cla": false,
   "area_256": 1887.27,
-  "delay_256_ns": 3.6717,
-  "fmax_256_mhz": 272.35,
-  "power_256_mw": 0.165,
+  "delay_256_ns": 3.6964,
+  "fmax_256_mhz": 270.53,
+  "power_256_mw": 0.227,
   "sta_scaling": [
-    { "width": 256, "area": 1887.27, "delay": 3.6717, "fmax": 272.35, "power": 0.165 }
+    { "width": 256, "area": 1887.27, "delay": 3.6964, "fmax": 270.53, "power": 0.227 }
   ]
 }
 ```
