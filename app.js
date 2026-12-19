@@ -802,7 +802,7 @@ function renderPresetChart() {
       ${linesScore}${linesRank}
       <text x="${(xAt(0, 0) + 8).toFixed(1)}" y="${(yScore(scores[3][0]) - 8).toFixed(1)}" font-size="9.5" font-weight="800" fill="#151b20">idea3: 0.91 (#1)</text>
       <text x="${(xAt(0, 1)).toFixed(1)}" y="${(yScore(scores[11][1]) - 11).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#151b20">idea11 knee</text>
-      <text x="${(xAt(0, 2)).toFixed(1)}" y="${(yScore(scores[93][2]) - 10).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#151b20">idea93: 0.88</text>
+      <text x="${(xAt(0, 2)).toFixed(1)}" y="${(yScore(scores[93][2]) - 10).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#151b20">idea93: ${scores[93][2].toFixed(2)}</text>
       <text x="${(xAt(1, 2)).toFixed(1)}" y="${(yRank(ranks[3][2]) + 16).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#151b20">idea3 (#${ranks[3][2]})</text>
       <text x="${(xAt(1, 0) + 8).toFixed(1)}" y="${(yRank(ranks[93][0]) + 4).toFixed(1)}" font-size="9.5" font-weight="800" fill="#151b20">idea93 (#${ranks[93][0]}→#${ranks[93][2]})</text>
       ${legend}
