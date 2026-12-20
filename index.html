@@ -42,6 +42,10 @@
   </nav>
 
   <main class="container">
+    <div style="background:var(--paper); border:1.5px solid var(--ink); border-radius:10px; padding:8px 14px; margin-bottom:14px; font-size:0.8rem; font-weight:700; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+      <span>Matched Flow: 45&nbsp;nm Nangate45 &middot; Yosys 0.64 &middot; OpenSTA 3.1.0 (10.0&nbsp;fF load) &middot; OpenROAD 26Q2 + Verilator 5.022 (1,005-vector VCD, 0 DRC)</span>
+      <span class="mono" style="font-size:0.74rem; color:#444;">Pre-layout: Cell Area &middot; Post-route: Design Area</span>
+    </div>
     <!-- CLASSICAL DATABASE -->
     <section id="tab-database" class="tab-panel active">
       <div class="section-card">
@@ -54,7 +58,7 @@
             <thead>
               <tr>
                 <th data-sort="name">Architecture</th>
-                <th data-sort="area_512">Area 512b (&mu;m&sup2;)</th>
+                <th data-sort="area_512">Cell Area 512b (&mu;m&sup2;)</th>
                 <th data-sort="freq_512_mhz">Speed 512b (MHz)</th>
                 <th data-sort="delay_512_ns">Delay 512b (ns)</th>
                 <th data-sort="power_512_mw">Power 512b (mW)</th>
@@ -71,11 +75,11 @@
     <section id="tab-benchmarking" class="tab-panel">
       <div class="section-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h2 style="margin:0;">Pareto Analysis: Area vs. Delay (Nangate45 + OpenSTA 3.1.0)</h2>
-          <span class="tag tag-yellow">Paper Fig. 4</span>
+          <h2 style="margin:0;">Pareto Analysis: Cell Area vs. Delay</h2>
+          <span class="tag tag-yellow">Paper Fig. 5</span>
         </div>
         <p class="section-sub">
-          Matched-flow 45nm Nangate45 synthesis &amp; OpenSTA across <strong>Classic Designs</strong> (8–512b), <strong>Discovered Ideas</strong> (8–256b), and <strong>Combined</strong>. Click any bubble to inspect its full details.
+          Matched-flow pre-layout synthesis &amp; timing across <strong>Classic Designs</strong> (8–512b), <strong>Discovered Architectures</strong> (8–256b), and <strong>Combined</strong>. Click any bubble to inspect its full details.
         </p>
         <div class="toolbar">
           <span style="font-weight:800; font-size:0.86rem;">Dataset:</span>
@@ -85,10 +89,10 @@
         </div>
         <div class="toolbar">
           <span style="font-weight:800; font-size:0.86rem;">PPA Axes:</span>
-          <button class="filter-btn axis-btn active" data-axis="area_delay">Area vs. Delay</button>
+          <button class="filter-btn axis-btn active" data-axis="area_delay">Cell Area vs. Delay</button>
           <button class="filter-btn axis-btn" data-axis="power_delay">Power vs. Delay</button>
           <button class="filter-btn axis-btn" data-axis="pdp_delay">Energy (PDP) vs. Delay</button>
-          <button class="filter-btn axis-btn" data-axis="area_pdp">Area vs. Energy (PDP)</button>
+          <button class="filter-btn axis-btn" data-axis="area_pdp">Cell Area vs. Energy (PDP)</button>
         </div>
         <div class="toolbar" style="justify-content:space-between;">
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
@@ -144,14 +148,51 @@
 
       <div class="section-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h2 style="margin:0;">Champion Width Scaling (8-bit to 256-bit OpenSTA Delay)</h2>
+          <h2 style="margin:0;">Case-Study Width Scaling (8-bit to 256-bit Pre-Layout Delay)</h2>
           <div style="display:flex; gap:8px; align-items:center;">
-            <span class="tag tag-cyan">Paper Fig. 6</span>
+            <span class="tag tag-cyan">Paper Fig. 7</span>
             <button class="btn-mini" onclick="exportChartSvg('#scaling-chart svg', 'adder_champion_scaling.svg')">Export SVG</button>
           </div>
         </div>
-        <p class="section-sub">Comparing delay scaling of Case Study 1 (<code>idea3</code>), Case Study 2 (<code>idea11</code>), and Case Study 3 (<code>idea93</code>).</p>
+        <p class="section-sub">Comparing pre-layout delay scaling of Case Study 1 (<strong>HGGCBA</strong>), Case Study 2 (<strong>MECFA</strong>), and Case Study 3 (<strong>PWCFA</strong>).</p>
         <div id="scaling-chart" class="chart-box"></div>
+      </div>
+
+      <div class="section-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="margin:0;">Post-Route 256-bit Physical Signoff</h2>
+          <span class="tag tag-lime">Paper Table V</span>
+        </div>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Architecture</th>
+                <th>Role / Class</th>
+                <th>Pre-Layout Cell Area (&mu;m&sup2;)</th>
+                <th>Post-Route Design Area (&mu;m&sup2;)</th>
+                <th>Routed Delay (ns)</th>
+                <th>1,005-Vec VCD Power (&mu;W)</th>
+                <th>Post-Route PDP (pJ)</th>
+                <th>Wirelength (&mu;m)</th>
+                <th>DRC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>HGGCBA (m=16)</strong></td><td>Case Study 1 (Pareto #1)</td><td class="mono">1887.27</td><td class="mono">5774.00</td><td class="mono"><strong>1.98</strong></td><td class="mono">2170.59</td><td class="mono"><strong>4.30</strong></td><td class="mono">63266</td><td class="mono">0</td></tr>
+              <tr><td><strong>MECFA (m=4)</strong></td><td>Case Study 2 (Pareto Knee)</td><td class="mono">1716.76</td><td class="mono">5504.00</td><td class="mono">6.25</td><td class="mono">2063.40</td><td class="mono">12.90</td><td class="mono">58337</td><td class="mono">0</td></tr>
+              <tr><td><strong>PWCFA (m=4)</strong></td><td>Case Study 3 (Collapsed)</td><td class="mono">1566.21</td><td class="mono">5344.00</td><td class="mono">9.20</td><td class="mono"><strong>1861.47</strong></td><td class="mono">17.13</td><td class="mono">56079</td><td class="mono">0</td></tr>
+              <tr><td>Carry Select (CSLA, m=8)</td><td>Classical Speculative</td><td class="mono">2228.28</td><td class="mono">5661.00</td><td class="mono">8.08</td><td class="mono">1976.83</td><td class="mono">15.97</td><td class="mono">63006</td><td class="mono">0</td></tr>
+              <tr><td>Knowles [2,2,&hellip;,2,1]</td><td>Classical Prefix</td><td class="mono">3453.74</td><td class="mono">6597.00</td><td class="mono">3.33</td><td class="mono">2325.57</td><td class="mono">7.74</td><td class="mono">79762</td><td class="mono">0</td></tr>
+              <tr><td>Kogge&ndash;Stone</td><td>Classical Prefix</td><td class="mono">3223.92</td><td class="mono">6176.00</td><td class="mono">2.96</td><td class="mono">2237.88</td><td class="mono">6.62</td><td class="mono">71385</td><td class="mono">0</td></tr>
+              <tr><td>Carry Lookahead (CLA, m=4)</td><td>Classical Lookahead</td><td class="mono">1566.21</td><td class="mono">5351.00</td><td class="mono">8.89</td><td class="mono">1868.53</td><td class="mono">16.61</td><td class="mono"><strong>55810</strong></td><td class="mono">0</td></tr>
+              <tr><td>Ripple Carry (RCA)</td><td>Classical Linear</td><td class="mono"><strong>1558.76</strong></td><td class="mono"><strong>5342.00</strong></td><td class="mono">10.24</td><td class="mono">1909.38</td><td class="mono">19.55</td><td class="mono">56043</td><td class="mono">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.78rem; color:#444; margin:10px 0 0;">
+          <em>T</em><sub>clk</sub> = 10&nbsp;ns, 50% target utilization, OpenRCX extraction, 10.0&nbsp;fF output load, 1,005-vector full-width gate-level VCD. Pre-layout reports standard-cell area; post-route reports active design area.
+        </p>
       </div>
     </section>
 
@@ -207,7 +248,7 @@
           <button class="filter-btn ideas-width-btn active" data-width="256">256b (100)</button>
         </div>
         <div class="toolbar">
-          <input id="ideas-search" class="search-input" type="text" placeholder="Search idea ID or name (e.g., idea3, Hysteresis, Entropy)...">
+          <input id="ideas-search" class="search-input" type="text" placeholder="Search architecture or ID (e.g., HGGCBA, MECFA, idea3, Hysteresis)...">
           <button class="filter-btn active" data-filter="all">All (100)</button>
           <button class="filter-btn" data-filter="novel">Novel</button>
           <button class="filter-btn" data-filter="pareto">Pareto</button>
@@ -219,11 +260,11 @@
             <thead>
               <tr>
                 <th data-sort="dyn_rank">Rank</th>
-                <th data-sort="idea_id">Idea</th>
+                <th data-sort="idea_id">Architecture</th>
                 <th data-sort="dyn_joint">Joint</th>
                 <th data-sort="nov_score">Novelty</th>
                 <th data-sort="dyn_ppa">PPA</th>
-                <th data-sort="dyn_area">Area (&mu;m&sup2;)</th>
+                <th data-sort="dyn_area">Cell Area (&mu;m&sup2;)</th>
                 <th data-sort="dyn_delay">Delay (ns)</th>
                 <th data-sort="dyn_fmax">Fmax (MHz)</th>
                 <th data-sort="dyn_power">Power (mW)</th>
@@ -240,11 +281,11 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h2 style="margin:0;">Joint Preset Sensitivity &amp; Rank Trajectories</h2>
           <div style="display:flex; gap:8px; align-items:center;">
-            <span class="tag tag-yellow">Paper Fig. 5</span>
+            <span class="tag tag-yellow">Paper Fig. 4</span>
             <button class="btn-mini" onclick="exportChartSvg('#preset-chart svg', `adder_joint_presets_${ideasWidth}b.svg`)">Export SVG</button>
           </div>
         </div>
-        <p class="section-sub">How the three champions (<code>idea3</code>, <code>idea11</code>, <code>idea93</code>) and Pareto/novelty peers shift across the four weight presets at the selected bit width.</p>
+        <p class="section-sub">How the three case studies (<strong>HGGCBA</strong>, <strong>MECFA</strong>, <strong>PWCFA</strong>) and Pareto/novelty peers shift across the four weight presets at the selected bit width.</p>
         <div id="preset-chart" class="chart-box"></div>
       </div>
     </section>
@@ -255,7 +296,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h2 style="margin:0;">Common Policy-Driven Adder Architecture &amp; Keyword Taxonomy</h2>
           <div style="display:flex; gap:8px; align-items:center;">
-            <span class="tag tag-cyan">Paper Fig. 2</span>
+            <span class="tag tag-cyan">Paper Fig. 3</span>
             <button class="btn-mini" onclick="exportChartSvg('#taxonomy-arch-svg', 'adder_policy_architecture.svg')">Export SVG</button>
           </div>
         </div>

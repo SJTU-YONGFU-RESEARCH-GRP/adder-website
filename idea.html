@@ -122,7 +122,7 @@
         root.innerHTML = '<div class="section-card"><h2>Idea not found</h2><p><a href="index.html">Return to Main</a></p></div>';
         return;
       }
-      document.title = `${d.slug.toUpperCase()}: ${d.name} — ADDER`;
+      document.title = `${d.name} — ADDER`;
 
       const sc = d.sta_scaling || [];
       const topPt = sc.length ? sc[sc.length - 1] : null;
@@ -142,6 +142,7 @@
       const badges = [
         `<span class="pill ${d.decision === 'novel' ? 'pill-novel' : 'pill-inc'}">${d.decision} (${d.nov_score.toFixed(3)}/5)</span>`,
         `<span class="pill">Joint #${d.joint_rank} (${d.joint_score.toFixed(4)})</span>`,
+        `<span class="pill">ID: ${esc(d.slug)}</span>`,
         d.pareto_256 ? '<span class="pill pill-pareto">Pareto-Optimal @ 256b</span>' : '',
         d.collapsed_cla ? '<span class="pill pill-collapsed">ABC Equivalence-Collapsed</span>' : '<span class="pill" style="background:var(--cyan-soft);">Non-Collapsed</span>'
       ].filter(Boolean).join(' ');
@@ -149,7 +150,7 @@
       root.innerHTML = `
         <div class="hero" style="padding:24px 28px;">
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">${badges}</div>
-          <h1>${esc(d.slug.toUpperCase())}: ${esc(d.name)}</h1>
+          <h1>${esc(d.name)}</h1>
           ${d.title_sub ? `<p style="font-family:var(--font-mono); font-size:0.88rem; font-weight:700; color:var(--teal); margin-bottom:12px;">${esc(d.title_sub)}</p>` : ''}
           <div style="background:var(--paper); border:2px solid var(--ink); border-radius:10px; padding:14px 16px;">
             <div style="font-weight:800; font-size:0.86rem; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">Purpose &amp; Problem It Solves</div>
@@ -160,7 +161,7 @@
         <div class="kpi-grid">
           <div class="kpi-card accent-cyan">
             <div class="kpi-val">${topPt ? topPt.area.toFixed(1) : '—'}</div>
-            <div class="kpi-label">${wLabel} Area (&mu;m&sup2;)</div>
+            <div class="kpi-label">${wLabel} Cell Area (&mu;m&sup2;)</div>
           </div>
           <div class="kpi-card accent-yellow">
             <div class="kpi-val">${topPt ? topPt.fmax.toFixed(1) : '—'}</div>
@@ -184,9 +185,14 @@
         </div>
 
         <div class="section-card">
+          <h2>Verification Coverage</h2>
+          <p style="margin:0; font-size:0.9rem;">${esc(d.audit || '')}</p>
+        </div>
+
+        <div class="section-card">
           <h2>Nangate45 + OpenSTA Width Scaling</h2>
           <div class="plots-grid" style="margin-bottom:18px;">
-            <div class="chart-box">${buildScalingPlot(sc, 'area', 'Area Scaling vs. Width', 'um^2', '#22bfd7')}</div>
+            <div class="chart-box">${buildScalingPlot(sc, 'area', 'Cell Area Scaling vs. Width', 'um^2', '#22bfd7')}</div>
             <div class="chart-box">${buildScalingPlot(sc, 'delay', 'Delay Scaling vs. Width', 'ns', '#f38469')}</div>
           </div>
           <div class="table-wrap">
@@ -194,7 +200,7 @@
               <thead>
                 <tr>
                   <th>Width</th>
-                  <th>Area (&mu;m&sup2;)</th>
+                  <th>Cell Area (&mu;m&sup2;)</th>
                   <th>Delay (ns)</th>
                   <th>Frequency (MHz)</th>
                   <th>Power (mW)</th>

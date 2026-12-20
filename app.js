@@ -64,6 +64,13 @@ function findEntity(slug) {
   return allEntities().find(e => e.slug === slug);
 }
 
+function ideaAcronym(ent) {
+  if (!ent) return '';
+  if (ent.kind === 'classical') return ent.name;
+  const m = String(ent.name || '').match(/\(([^()]+)\)\s*$/);
+  return m ? m[1] : String(ent.slug || '').toUpperCase();
+}
+
 function renderChampions() {
   const grid = document.getElementById('champions-grid');
   if (!grid) return;
@@ -81,7 +88,7 @@ function renderChampions() {
             <span class="pill pill-pareto">Joint #${c.joint_rank} (${c.joint_score.toFixed(4)})</span>
             <span class="pill ${c.decision === 'novel' ? 'pill-novel' : 'pill-inc'}">${c.decision} (${c.nov_score.toFixed(3)})</span>
           </div>
-          <h3 style="margin:0 0 4px; font-size:1.1rem;">${c.slug.toUpperCase()}: ${c.name}</h3>
+          <h3 style="margin:0 0 4px; font-size:1.1rem;">${c.name}</h3>
           <div style="font-size:0.82rem; font-weight:700; color:var(--teal); margin-bottom:10px;">${roles[slug]}</div>
           <div class="mono" style="font-size:0.8rem; line-height:1.6;">
             256b Delay: <strong>${c.delay_256_ns.toFixed(4)} ns</strong> (${c.fmax_256_mhz.toFixed(2)} MHz)<br>
@@ -216,7 +223,8 @@ function renderIdeasTable() {
   const allDynamic = computeDynamicIdeas();
   const q = (document.getElementById('ideas-search').value || '').toLowerCase();
   const rows = allDynamic.filter(r => {
-    const matchText = r.slug.includes(q) || r.name.toLowerCase().includes(q);
+    const acr = ideaAcronym(r).toLowerCase();
+    const matchText = r.slug.includes(q) || acr.includes(q) || r.name.toLowerCase().includes(q);
     if (!matchText) return false;
     if (ideasFilter === 'novel') return r.decision === 'novel';
     if (ideasFilter === 'pareto') return r.dyn_pareto;
@@ -239,7 +247,7 @@ function renderIdeasTable() {
     return `
       <tr>
         <td class="mono">#${r.dyn_rank}</td>
-        <td><a href="idea.html?slug=${r.slug}" style="font-weight:800; color:var(--ink); text-decoration:underline; text-decoration-color:var(--yellow); text-underline-offset:3px;">${r.slug}</a> <span style="font-size:0.78rem; color:#444;">${r.name}</span></td>
+        <td><a href="idea.html?slug=${r.slug}" style="font-weight:800; color:var(--ink); text-decoration:underline; text-decoration-color:var(--yellow); text-underline-offset:3px;">${ideaAcronym(r)}</a> <span style="font-size:0.78rem; color:#444;">${r.name}</span> <span class="mono" style="font-size:0.72rem; color:#666;">(${r.slug})</span></td>
         <td class="mono"><strong>${r.dyn_joint.toFixed(4)}</strong></td>
         <td class="mono">${r.nov_score.toFixed(3)}</td>
         <td class="mono">${r.dyn_ppa.toFixed(4)}</td>
@@ -291,10 +299,10 @@ document.querySelectorAll('#ideas-table th[data-sort]').forEach(th => {
 });
 
 const AXIS_MODES = {
-  area_delay: { xKey: 'area', yKey: 'delay', xLabel: 'Area (um^2)', yLabel: 'Delay (ns)', xUnit: 'um^2', yUnit: 'ns' },
+  area_delay: { xKey: 'area', yKey: 'delay', xLabel: 'Cell Area (um^2)', yLabel: 'Delay (ns)', xUnit: 'um^2', yUnit: 'ns' },
   power_delay: { xKey: 'power', yKey: 'delay', xLabel: 'Power (mW)', yLabel: 'Delay (ns)', xUnit: 'mW', yUnit: 'ns' },
   pdp_delay: { xKey: 'pdp', yKey: 'delay', xLabel: 'Energy / PDP (pJ)', yLabel: 'Delay (ns)', xUnit: 'pJ', yUnit: 'ns' },
-  area_pdp: { xKey: 'area', yKey: 'pdp', xLabel: 'Area (um^2)', yLabel: 'Energy / PDP (pJ)', xUnit: 'um^2', yUnit: 'pJ' },
+  area_pdp: { xKey: 'area', yKey: 'pdp', xLabel: 'Cell Area (um^2)', yLabel: 'Energy / PDP (pJ)', xUnit: 'um^2', yUnit: 'pJ' },
 };
 
 function setParetoZoom(val) {
@@ -395,6 +403,7 @@ function renderBubbleDetail(pt) {
        ${pt.pareto ? `<span class="pill pill-pareto">Pareto-Optimal @ ${selectedWidth}b</span>` : ''}`
     : `<span class="pill ${e.decision === 'novel' ? 'pill-novel' : 'pill-inc'}">${e.decision} (${e.nov_score.toFixed(3)}/5)</span>
        <span class="pill">Joint #${e.joint_rank} (${e.joint_score.toFixed(4)})</span>
+       <span class="pill">ID: ${pt.slug}</span>
        ${pt.pareto ? `<span class="pill pill-pareto">Pareto-Optimal @ ${selectedWidth}b</span>` : ''}
        ${e.collapsed_cla ? '<span class="pill pill-collapsed">ABC Equivalence-Collapsed</span>' : '<span class="pill" style="background:var(--cyan-soft);">Non-Collapsed</span>'}`;
 
@@ -407,7 +416,7 @@ function renderBubbleDetail(pt) {
     <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
       <div>
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">${pills}</div>
-        <h3 style="margin:0; font-size:1.1rem;">${pt.kind === 'classical' ? pt.name : `${pt.slug.toUpperCase()}: ${pt.name}`}</h3>
+        <h3 style="margin:0; font-size:1.1rem;">${pt.name}</h3>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         ${dossierLink}
@@ -417,7 +426,7 @@ function renderBubbleDetail(pt) {
       </div>
     </div>
     <div class="mono" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; font-size:0.84rem; background:var(--cream); border:1.5px solid var(--ink); border-radius:8px; padding:12px;">
-      <div><strong>Area (${selectedWidth}b):</strong><br>${pt.area.toFixed(2)} &mu;m&sup2;</div>
+      <div><strong>Cell Area (${selectedWidth}b):</strong><br>${pt.area.toFixed(2)} &mu;m&sup2;</div>
       <div><strong>Delay (${selectedWidth}b):</strong><br>${pt.delay.toFixed(4)} ns</div>
       <div><strong>Fmax (${selectedWidth}b):</strong><br>${pt.fmax.toFixed(2)} MHz</div>
       <div><strong>Power (${selectedWidth}b):</strong><br>${pt.power.toFixed(4)} mW</div>
@@ -491,7 +500,7 @@ function renderParetoChart() {
   for (const p of visiblePts) {
     if (!p.pareto && p.slug !== selectedBubbleSlug) continue;
     const cx = sx(p.xVal), cy = sy(p.yVal);
-    const shortName = p.kind === 'classical' ? p.entity.name : p.slug;
+    const shortName = p.kind === 'classical' ? p.entity.name : ideaAcronym(p.entity);
     const grp = labeledGroups.find(g => Math.abs(g.cx - cx) <= 5 && Math.abs(g.cy - cy) <= 5);
     if (grp) {
       if (!grp.names.includes(shortName)) grp.names.push(shortName);
@@ -560,9 +569,9 @@ function renderParetoChart() {
     else if (p.entity.collapsed_cla) fill = '#f38469';
     const rad = isSel ? 9 : (p.pareto ? 7 : 5);
     const strokeW = isSel ? 3 : 1.5;
-    const labelText = p.kind === 'classical' ? p.entity.name : p.slug;
+    const labelText = p.kind === 'classical' ? p.entity.name : ideaAcronym(p.entity);
 
-    return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad}" fill="${fill}" stroke="#151b20" stroke-width="${strokeW}" style="cursor:pointer;" onclick="selectBubble('${p.slug}')"><title>${labelText}: Area=${p.area.toFixed(2)} um2, Delay=${p.delay.toFixed(4)} ns, Power=${p.power.toFixed(4)} mW, PDP=${p.pdp.toFixed(4)} pJ</title></circle>`;
+    return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad}" fill="${fill}" stroke="#151b20" stroke-width="${strokeW}" style="cursor:pointer;" onclick="selectBubble('${p.slug}')"><title>${labelText}: Cell Area=${p.area.toFixed(2)} um2, Delay=${p.delay.toFixed(4)} ns, Power=${p.power.toFixed(4)} mW, PDP=${p.pdp.toFixed(4)} pJ</title></circle>`;
   }).join('');
 
   const fmtTick = (val, unit) => {
@@ -727,12 +736,12 @@ function renderPresetChart() {
   const minP = Math.min(...pts.map(p => p.P));
 
   const focus = [
-    { id: 3, label: 'idea3 (CS1)', color: '#22bfd7', w: 2.8, dash: '' },
-    { id: 23, label: 'idea23', color: '#0d9488', w: 1.8, dash: '5,3' },
-    { id: 11, label: 'idea11 (CS2)', color: '#ffc83e', w: 2.8, dash: '' },
-    { id: 68, label: 'idea68', color: '#8275e8', w: 1.8, dash: '5,3' },
-    { id: 93, label: 'idea93 (CS3)', color: '#b7df69', w: 2.8, dash: '' },
-    { id: 22, label: 'idea22', color: '#f38469', w: 1.8, dash: '5,3' },
+    { id: 3, label: 'HGGCBA (CS1)', color: '#22bfd7', w: 2.8, dash: '' },
+    { id: 23, label: 'HTPEA', color: '#0d9488', w: 1.8, dash: '5,3' },
+    { id: 11, label: 'MECFA (CS2)', color: '#ffc83e', w: 2.8, dash: '' },
+    { id: 68, label: 'PQIA', color: '#8275e8', w: 1.8, dash: '5,3' },
+    { id: 93, label: 'PWCFA (CS3)', color: '#b7df69', w: 2.8, dash: '' },
+    { id: 22, label: 'MFDTA', color: '#f38469', w: 1.8, dash: '5,3' },
   ];
 
   const scores = Object.fromEntries(focus.map(f => [f.id, []]));
@@ -800,11 +809,11 @@ function renderPresetChart() {
       <line x1="${padL + pw + gap}" y1="${padT}" x2="${padL + pw + gap}" y2="${h - padB}" stroke="#151b20" stroke-width="2"/>
       ${xTicks0}${xTicks1}${yTicks0}${yTicks1}
       ${linesScore}${linesRank}
-      <text x="${(xAt(0, 0) + 8).toFixed(1)}" y="${(yScore(scores[3][0]) - 8).toFixed(1)}" font-size="9.5" font-weight="800" fill="#151b20">idea3: 0.91 (#1)</text>
-      <text x="${(xAt(0, 1)).toFixed(1)}" y="${(yScore(scores[11][1]) - 11).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#151b20">idea11 knee</text>
-      <text x="${(xAt(0, 2)).toFixed(1)}" y="${(yScore(scores[93][2]) - 10).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#151b20">idea93: ${scores[93][2].toFixed(2)}</text>
-      <text x="${(xAt(1, 2)).toFixed(1)}" y="${(yRank(ranks[3][2]) + 16).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#151b20">idea3 (#${ranks[3][2]})</text>
-      <text x="${(xAt(1, 0) + 8).toFixed(1)}" y="${(yRank(ranks[93][0]) + 4).toFixed(1)}" font-size="9.5" font-weight="800" fill="#151b20">idea93 (#${ranks[93][0]}→#${ranks[93][2]})</text>
+      <text x="${(xAt(0, 0) + 8).toFixed(1)}" y="${(yScore(scores[3][0]) - 8).toFixed(1)}" font-size="9.5" font-weight="800" fill="#151b20">HGGCBA: ${scores[3][0].toFixed(2)} (#1)</text>
+      <text x="${(xAt(0, 1)).toFixed(1)}" y="${(yScore(scores[11][1]) - 11).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#151b20">MECFA knee</text>
+      <text x="${(xAt(0, 2)).toFixed(1)}" y="${(yScore(scores[93][2]) - 10).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#151b20">PWCFA: ${scores[93][2].toFixed(2)}</text>
+      <text x="${(xAt(1, 2)).toFixed(1)}" y="${(yRank(ranks[3][2]) + 16).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#151b20">HGGCBA (#${ranks[3][2]})</text>
+      <text x="${(xAt(1, 0) + 8).toFixed(1)}" y="${(yRank(ranks[93][0]) + 4).toFixed(1)}" font-size="9.5" font-weight="800" fill="#151b20">PWCFA (#${ranks[93][0]}→#${ranks[93][2]})</text>
       ${legend}
     </svg>
   `;
@@ -828,7 +837,7 @@ function renderScalingChart() {
       return pt ? { x: sx(i), y: sy(pt.delay), d: pt.delay } : null;
     }).filter(Boolean);
     const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-    const dots = pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${ch.color}" stroke="#151b20" stroke-width="1.5"><title>${ch.slug}: ${p.d} ns</title></circle>`).join('');
+    const dots = pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${ch.color}" stroke="#151b20" stroke-width="1.5"><title>${ideaAcronym(ent)}: ${p.d} ns</title></circle>`).join('');
     return `<polyline points="${poly}" fill="none" stroke="${ch.color}" stroke-width="3"/>${dots}`;
   }).join('');
 
@@ -843,9 +852,9 @@ function renderScalingChart() {
       <text x="16" y="${h / 2}" text-anchor="middle" font-size="12" font-weight="700" transform="rotate(-90 16 ${h / 2})">Delay (ns)</text>
     </svg>
     <div class="chart-legend">
-      <span><span class="legend-dot" style="background:#ffc83e;"></span>idea3 (HGGCBA) — ${findEntity('idea3').delay_256_ns.toFixed(2)} ns @ 256b</span>
-      <span><span class="legend-dot" style="background:#22bfd7;"></span>idea11 (MECFA) — ${findEntity('idea11').delay_256_ns.toFixed(2)} ns @ 256b</span>
-      <span><span class="legend-dot" style="background:#f38469;"></span>idea93 (PWCFA) — ${findEntity('idea93').delay_256_ns.toFixed(2)} ns @ 256b</span>
+      <span><span class="legend-dot" style="background:#ffc83e;"></span>HGGCBA (CS1) — ${findEntity('idea3').delay_256_ns.toFixed(2)} ns @ 256b</span>
+      <span><span class="legend-dot" style="background:#22bfd7;"></span>MECFA (CS2) — ${findEntity('idea11').delay_256_ns.toFixed(2)} ns @ 256b</span>
+      <span><span class="legend-dot" style="background:#f38469;"></span>PWCFA (CS3) — ${findEntity('idea93').delay_256_ns.toFixed(2)} ns @ 256b</span>
     </div>
   `;
 }
@@ -1051,7 +1060,7 @@ function applyPreset(slugs) {
 }
 
 function populateCompareSelects() {
-  const opts = allEntities().map(e => `<option value="${e.slug}">${e.kind === 'classical' ? '[DB] ' : `[${e.slug}] `}${e.name}</option>`).join('');
+  const opts = allEntities().map(e => `<option value="${e.slug}">${e.kind === 'classical' ? `[DB] ${e.name}` : `${ideaAcronym(e)} — ${e.name} (${e.slug})`}</option>`).join('');
   [0, 1, 2].forEach(i => {
     const sel = document.getElementById(`cmp-sel-${i}`);
     sel.innerHTML = `<option value="">-- None --</option>` + opts;
@@ -1074,10 +1083,10 @@ function renderCompareMatrix() {
   const tbody = document.querySelector('#compare-table tbody');
   thead.innerHTML = `<tr><th>Metric</th>${ents.map(e => `<th>${e.name}</th>`).join('')}</tr>`;
   const rows = [
-    ['Source / Kind', e => e.kind === 'classical' ? 'projects/database (512b)' : `experiments/${e.slug} (256b)`],
+    ['Source / Kind', e => e.kind === 'classical' ? 'Classical Baseline (8–512b)' : `Discovered Candidate (${e.slug}, 8–256b)`],
     ['Joint Rank / Score', e => e.joint_rank ? `#${e.joint_rank} (${e.joint_score.toFixed(4)})` : 'Baseline'],
     ['Novelty Score (/5)', e => e.nov_score ? `${e.nov_score.toFixed(3)} (${e.decision})` : 'Classical Reference'],
-    ['Area (um^2)', e => e.area_256 ? `${e.area_256.toFixed(2)} (256b)` : (e.area_512 ? `${e.area_512.toFixed(2)} (512b)` : '—')],
+    ['Cell Area (um^2)', e => e.area_256 ? `${e.area_256.toFixed(2)} (256b)` : (e.area_512 ? `${e.area_512.toFixed(2)} (512b)` : '—')],
     ['Delay (ns)', e => e.delay_256_ns ? `${e.delay_256_ns.toFixed(4)} (256b)` : (e.delay_512_ns ? `${e.delay_512_ns.toFixed(2)} (512b)` : '—')],
     ['Fmax (MHz)', e => e.fmax_256_mhz ? `${e.fmax_256_mhz.toFixed(2)} (256b)` : (e.freq_512_mhz ? `${e.freq_512_mhz.toFixed(1)} (512b)` : '—')],
     ['Power (mW)', e => e.power_256_mw ? `${e.power_256_mw.toFixed(4)} (256b)` : (e.power_512_mw ? `${e.power_512_mw.toFixed(2)} (512b)` : '—')],

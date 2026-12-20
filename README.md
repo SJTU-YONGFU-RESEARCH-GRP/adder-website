@@ -8,7 +8,7 @@
 
 **ADDER** (`adder-website`) is the interactive open-science benchmark explorer and architecture discovery portal from [SJTU-YONGFU-RESEARCH-GRP](https://github.com/SJTU-YONGFU-RESEARCH-GRP). It pairs a standardized 45 nm Nangate45 + OpenSTA 3.1.0 characterization dataset ([`data.json`](data.json)) with a zero-build static web application covering **29 classical digital adder architectures** (`8–512` bits) and **100 policy-driven exact adder proposals** (`idea1`–`idea100`, `8–256` bits).
 
-- **Live website**: https://sjtu-yongfu-research-grp.github.io/adder-website/
+- **Live website**: https://sjtu-yongfu-research-grp.github.io/adder-website/ (short alias used in the OJCAS 2026 paper: https://sjtu-yongfu-research-grp.github.io/adder, which redirects automatically with query and hash preserved)
 - **Website repository**: https://github.com/SJTU-YONGFU-RESEARCH-GRP/adder-website
 - **Umbrella lab**: https://github.com/SJTU-YONGFU-RESEARCH-GRP/adder-lab
 - **Baseline RTL catalog**: https://github.com/SJTU-YONGFU-RESEARCH-GRP/core-adder
@@ -22,12 +22,13 @@
 
 ## TL;DR
 
-- **Synthesis & STA flow**: Matched-flow 45 nm Nangate45 (`Nangate45_typ.lib`) via Yosys 0.64/ABC + OpenSTA 3.1.0 (`10.0 fF` / `0.01 pF` output load)
+- **Synthesis & STA flow**: Matched-flow 45 nm Nangate45 (`Nangate45_typ.lib`) via Yosys 0.64/ABC + OpenSTA 3.1.0 (`10.0 fF` / `0.01 pF` output load); post-route signoff via OpenROAD 26Q2 + Verilator 5.022 (`1,005`-vector full-width gate-level VCD, `0` DRC)
+- **Area terminology**: Pre-layout views report **Cell Area** (standard-cell area); the **Post-Route 256-bit Physical Signoff** table (Paper Table V) reports both pre-layout **Cell Area** and post-route active **Design Area**
 - **Classic Designs**: **29** parameterized classical adders across 7 bit widths (`8`, `16`, `32`, `64`, `128`, `256`, `512` bits; 29/29 OpenSTA pass)
-- **New Ideas**: **100** exact policy-driven adders (`idea1`–`idea100`) with **100/100** OpenSTA coverage across all 6 bit widths (`8`, `16`, `32`, `64`, `128`, `256` bits)
-- **Novelty & equivalence collapse**: **10** ideas classified `novel`; **78/100** undergo Yosys/ABC equivalence collapse (`1566.21 µm²` at 256-bit)
-- **256-bit New-Idea Pareto frontier**: `idea3` (HGGCBA), `idea23` (HTPEA), `idea11` (MECFA), and `idea22`
-- **Featured champions**: `idea3` (pre-ranked Joint #1, `3.6964 ns` / `270.53 MHz` @ 256b), `idea11` (Joint #4, `novel`, `5.8808 ns` @ 256b), and `idea93` (Joint #8, `novel`, `8.5678 ns` / `1566.21 µm²` @ 256b)
+- **New Ideas**: **100** exact policy-driven adders (`idea1`–`idea100` internal slug mapping) with **100/100** OpenSTA coverage across all 6 bit widths (`8`, `16`, `32`, `64`, `128`, `256` bits)
+- **Novelty & equivalence collapse**: **10** architectures classified `novel`; **78/100** undergo Yosys/ABC equivalence collapse (`1566.21 µm²` at 256-bit)
+- **256-bit Pareto frontier**: **HGGCBA** (`idea3`), **HTPEA** (`idea23`), **MECFA** (`idea11`), and **MFDTA** (`idea22`)
+- **Featured case studies**: **HGGCBA** (`idea3`, pre-ranked Joint #1, `3.6964 ns` pre-layout / `1.98 ns` post-route), **MECFA** (`idea11`, Joint #4, `novel`, `5.8808 ns` pre-layout / `6.25 ns` post-route), and **PWCFA** (`idea93`, Joint #8, `novel`, `8.5678 ns` / `1566.21 µm²` pre-layout, lowest `1861.47 µW` post-route VCD power)
 - **Frontend stack**: Static HTML5, CSS3, and vanilla JavaScript (`index.html`, `design.html`, `idea.html`, `app.js`, `styles.css`, `.nojekyll`) deployed on GitHub Pages
 
 ## Table of contents
@@ -81,7 +82,7 @@ Explore the live interactive dashboard at **[sjtu-yongfu-research-grp.github.io/
   </tr>
   <tr>
     <th>Architecture &amp; Taxonomy</th>
-    <th>Individual Idea Dossier (<code>idea3</code> HGGCBA)</th>
+    <th>Individual Dossier (HGGCBA)</th>
   </tr>
   <tr>
     <td>
@@ -111,15 +112,15 @@ The **New Ideas** tab ([`#ideas`](https://sjtu-yongfu-research-grp.github.io/add
 
 $$\text{Joint} = w_{\text{nov}} \cdot \frac{\text{Novelty}}{5} + w_{\text{delay}} \cdot \frac{\min(D)}{D} + w_{\text{area}} \cdot \frac{\min(A)}{A} + w_{\text{power}} \cdot \frac{\min(P)}{P}$$
 
-Users can adjust weights directly via inline numeric fields, range sliders, or one-click presets (**Balanced** `50/25/15/10`, **Pure PPA** `0/50/30/20`, **Pure Novelty** `100/0/0/0`, **Low-Power Edge** `25/15/30/30`), switch STA bit widths (`8b`–`256b`, all with `100/100` coverage), filter by `All (100)`, `Novel`, `Pareto`, `Non-Collapsed`, or `Has STA @ Width`, inspect the **Joint Preset Sensitivity & Rank Trajectories** SVG chart (with `Export SVG`), and click into per-idea dossiers (`idea.html?slug=idea3`) with mathematical policy formulations and width-scaling curves.
+Users can adjust weights directly via inline numeric fields, range sliders, or one-click presets (**Balanced** `50/25/15/10`, **Pure PPA** `0/50/30/20`, **Pure Novelty** `100/0/0/0`, **Low-Power Edge** `25/15/30/30`), switch STA bit widths (`8b`–`256b`, all with `100/100` coverage), filter by `All (100)`, `Novel`, `Pareto`, `Non-Collapsed`, or `Has STA @ Width`, inspect the **Joint Preset Sensitivity & Rank Trajectories** SVG chart (**Paper Fig. 4**, with `Export SVG`), and click into per-architecture dossiers (`idea.html?slug=idea3`) with mathematical policy formulations, verification coverage, and width-scaling curves.
 
 ### Pareto Analysis
 
-The **Pareto Analysis** tab ([`#benchmarking`](https://sjtu-yongfu-research-grp.github.io/adder-website/#benchmarking)) plots physical PPA trade-offs across **Classic Designs (29)**, **New Ideas (100)**, or **Combined (Nangate45)**. Controls include four axis pairs (**Area vs. Delay**, **Power vs. Delay**, **Energy (PDP) vs. Delay**, **Area vs. Energy (PDP)**), bit widths (`8-bit` to `256-bit`, plus `512-bit` for Classic Designs), `Pareto-Optimal Only` and `Focus Main Cluster` filters, Linear/Log axis toggles, X/Y Max range sliders, zoom controls, clickable bubble inspection cards, `Export SVG`, and a **Champion Width Scaling** chart comparing `idea3` (HGGCBA), `idea11` (MECFA), and `idea93` (PWCFA) from 8-bit to 256-bit. Note that `db_carry_save` (3:2 redundant carry-save compressor) is excluded from carry-propagating adder (CPA) Pareto frontier calculations.
+The **Pareto Analysis** tab ([`#benchmarking`](https://sjtu-yongfu-research-grp.github.io/adder-website/#benchmarking)) displays physical PPA trade-offs (**Paper Fig. 5**) across **Classic Designs (29)**, **New Ideas (100)**, or **Combined (Nangate45)**, alongside a **Case-Study Width Scaling** chart (**Paper Fig. 7**) comparing **HGGCBA**, **MECFA**, and **PWCFA** from 8-bit to 256-bit and the **Post-Route 256-bit Physical Signoff** table (**Paper Table V**). Controls include four axis pairs (**Cell Area vs. Delay**, **Power vs. Delay**, **Energy (PDP) vs. Delay**, **Cell Area vs. Energy (PDP)**), bit widths (`8-bit` to `256-bit`, plus `512-bit` for Classic Designs), `Pareto-Optimal Only` and `Focus Main Cluster` filters, Linear/Log axis toggles, X/Y Max range sliders, zoom controls, clickable bubble inspection cards, and `Export SVG`. Note that `db_carry_save` (3:2 redundant carry-save compressor) is excluded from carry-propagating adder (CPA) Pareto frontier calculations.
 
 ### Architecture and Taxonomy
 
-The **Architecture & Taxonomy** tab ([`#taxonomy`](https://sjtu-yongfu-research-grp.github.io/adder-website/#taxonomy)) presents a vector diagram of the common policy-driven adder pipeline (bitwise `P/G/K` generation, block-local statistical features, stateful/temporal context signals, deterministic control policy, and exact carry-evaluation paths) with `Export SVG`, alongside structured mathematical definitions across four taxonomy pillars and Yosys/ABC synthesis equivalence collapse notes.
+The **Architecture & Taxonomy** tab ([`#taxonomy`](https://sjtu-yongfu-research-grp.github.io/adder-website/#taxonomy)) presents a vector diagram (**Paper Fig. 3**) of the common policy-driven adder pipeline (bitwise `P/G/K` generation, block-local statistical features, stateful/temporal context signals, deterministic control policy, and exact carry-evaluation paths) with `Export SVG`, alongside structured mathematical definitions across four taxonomy pillars and Yosys/ABC synthesis equivalence collapse notes.
 
 ### 3-Way Compare Matrix
 

@@ -291,7 +291,7 @@
         <div class="kpi-grid">
           <div class="kpi-card accent-cyan">
             <div class="kpi-val">${d.area_512 != null ? d.area_512.toFixed(0) : '—'}</div>
-            <div class="kpi-label">512-bit Area (&mu;m&sup2;)</div>
+            <div class="kpi-label">512-bit Cell Area (&mu;m&sup2;)</div>
           </div>
           <div class="kpi-card accent-yellow">
             <div class="kpi-val">${d.freq_512_mhz != null ? d.freq_512_mhz.toFixed(1) : '—'}</div>
@@ -335,7 +335,7 @@
           ${growthSummary}
           ${scalingIssuesHtml}
           <div class="plots-grid" style="margin-top:16px;">
-            <div class="chart-box">${buildScalingPlot(sc, 'area', 'Area Scaling vs. Width', 'um^2', '#22bfd7')}</div>
+            <div class="chart-box">${buildScalingPlot(sc, 'area', 'Cell Area Scaling vs. Width', 'um^2', '#22bfd7')}</div>
             <div class="chart-box">${buildScalingPlot(sc, 'delay', 'Delay Scaling vs. Width', 'ns', '#f38469')}</div>
           </div>
         </div>
@@ -358,7 +358,7 @@
               <thead>
                 <tr>
                   <th>Width</th>
-                  <th>Area (&mu;m&sup2;)</th>
+                  <th>Cell Area (&mu;m&sup2;)</th>
                   <th>Delay (ns)</th>
                   <th>Frequency (MHz)</th>
                   <th>Power (mW)</th>
