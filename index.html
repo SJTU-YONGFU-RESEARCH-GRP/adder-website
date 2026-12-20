@@ -43,7 +43,7 @@
 
   <main class="container">
     <div style="background:var(--paper); border:1.5px solid var(--ink); border-radius:10px; padding:8px 14px; margin-bottom:14px; font-size:0.8rem; font-weight:700; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
-      <span>Matched Flow: 45&nbsp;nm Nangate45 &middot; Yosys 0.64 &middot; OpenSTA 3.1.0 (10.0&nbsp;fF load) &middot; OpenROAD 26Q2 + Verilator 5.022 (1,005-vector VCD, 0 DRC)</span>
+      <span>Matched Flow: 45&nbsp;nm Nangate45 &middot; Yosys 0.64 &middot; OpenSTA 3.1.0 (BUF_X4 + 10.0&nbsp;fF; Flow A classic / Flow B ideas) &middot; OpenROAD 26Q2 + Verilator 5.022 (0.55 density, 1,005-vec VCD, 0 DRC)</span>
       <span class="mono" style="font-size:0.74rem; color:#444;">Pre-layout: Cell Area &middot; Post-route: Design Area</span>
     </div>
     <!-- CLASSICAL DATABASE -->
@@ -164,34 +164,34 @@
           <span class="tag tag-lime">Paper Table V</span>
         </div>
         <div class="table-wrap" style="margin-top:10px;">
-          <table>
+          <table style="font-size:0.78rem;">
             <thead>
               <tr>
                 <th>Architecture</th>
-                <th>Role / Class</th>
-                <th>Pre-Layout Cell Area (&mu;m&sup2;)</th>
-                <th>Post-Route Design Area (&mu;m&sup2;)</th>
-                <th>Routed Delay (ns)</th>
-                <th>1,005-Vec VCD Power (&mu;W)</th>
-                <th>Post-Route PDP (pJ)</th>
-                <th>Wirelength (&mu;m)</th>
+                <th>Flow</th>
+                <th>Pre Cell Area<br>(&mu;m&sup2;)</th>
+                <th>Des. / Add. Area<br>(&mu;m&sup2;)</th>
+                <th>Routed Delay<br>(ns)</th>
+                <th>Tot. / Add. Pwr<br>(@100&nbsp;MHz, &mu;W)</th>
+                <th>EDP<sub>add</sub><br>(pJ&middot;ns)</th>
+                <th>WL<br>(&mu;m)</th>
                 <th>DRC</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>HGGCBA (m=16)</strong></td><td>Case Study 1 (Pareto #1)</td><td class="mono">1887.27</td><td class="mono">5774.00</td><td class="mono"><strong>1.98</strong></td><td class="mono">2170.59</td><td class="mono"><strong>4.30</strong></td><td class="mono">63266</td><td class="mono">0</td></tr>
-              <tr><td><strong>MECFA (m=4)</strong></td><td>Case Study 2 (Pareto Knee)</td><td class="mono">1716.76</td><td class="mono">5504.00</td><td class="mono">6.25</td><td class="mono">2063.40</td><td class="mono">12.90</td><td class="mono">58337</td><td class="mono">0</td></tr>
-              <tr><td><strong>PWCFA (m=4)</strong></td><td>Case Study 3 (Collapsed)</td><td class="mono">1566.21</td><td class="mono">5344.00</td><td class="mono">9.20</td><td class="mono"><strong>1861.47</strong></td><td class="mono">17.13</td><td class="mono">56079</td><td class="mono">0</td></tr>
-              <tr><td>Carry Select (CSLA, m=8)</td><td>Classical Speculative</td><td class="mono">2228.28</td><td class="mono">5661.00</td><td class="mono">8.08</td><td class="mono">1976.83</td><td class="mono">15.97</td><td class="mono">63006</td><td class="mono">0</td></tr>
-              <tr><td>Knowles [2,2,&hellip;,2,1]</td><td>Classical Prefix</td><td class="mono">3453.74</td><td class="mono">6597.00</td><td class="mono">3.33</td><td class="mono">2325.57</td><td class="mono">7.74</td><td class="mono">79762</td><td class="mono">0</td></tr>
-              <tr><td>Kogge&ndash;Stone</td><td>Classical Prefix</td><td class="mono">3223.92</td><td class="mono">6176.00</td><td class="mono">2.96</td><td class="mono">2237.88</td><td class="mono">6.62</td><td class="mono">71385</td><td class="mono">0</td></tr>
-              <tr><td>Carry Lookahead (CLA, m=4)</td><td>Classical Lookahead</td><td class="mono">1566.21</td><td class="mono">5351.00</td><td class="mono">8.89</td><td class="mono">1868.53</td><td class="mono">16.61</td><td class="mono"><strong>55810</strong></td><td class="mono">0</td></tr>
-              <tr><td>Ripple Carry (RCA)</td><td>Classical Linear</td><td class="mono"><strong>1558.76</strong></td><td class="mono"><strong>5342.00</strong></td><td class="mono">10.24</td><td class="mono">1909.38</td><td class="mono">19.55</td><td class="mono">56043</td><td class="mono">0</td></tr>
+              <tr><td><strong>HGGCBA (m=16)</strong></td><td class="mono">SP</td><td class="mono">1969.46</td><td class="mono">5858 / 2098.47</td><td class="mono">1.4000</td><td class="mono">1602.60 / 321.80</td><td class="mono"><strong>4.51</strong></td><td class="mono">62684</td><td class="mono">0</td></tr>
+              <tr><td><strong>MECFA (m=4)</strong></td><td class="mono">DEF</td><td class="mono">1767.84</td><td class="mono">5802 / 2021.60</td><td class="mono">4.8998</td><td class="mono">1599.74 / 274.59</td><td class="mono">13.47</td><td class="mono">58937</td><td class="mono">0</td></tr>
+              <tr><td><strong>PWCFA (m=4)</strong></td><td class="mono">DEF</td><td class="mono">1796.03</td><td class="mono"><strong>5726</strong> / <strong>1965.21</strong></td><td class="mono">7.7484</td><td class="mono"><strong>1571.27</strong> / <strong>242.14</strong></td><td class="mono">18.75</td><td class="mono">59547</td><td class="mono">0</td></tr>
+              <tr><td>Carry Select (CSLA, m=8)</td><td class="mono">SP</td><td class="mono">3206.36</td><td class="mono">7160 / 3373.41</td><td class="mono">1.8000</td><td class="mono">1942.85 / 569.29</td><td class="mono">10.24</td><td class="mono">77516</td><td class="mono">0</td></tr>
+              <tr><td>Knowles [2,2,&hellip;,2,1]</td><td class="mono">SP</td><td class="mono">6732.19</td><td class="mono">10799 / 6966.81</td><td class="mono"><strong>0.6947</strong></td><td class="mono">2354.66 / 918.96</td><td class="mono">6.38</td><td class="mono">177283</td><td class="mono">0</td></tr>
+              <tr><td>Kogge&ndash;Stone</td><td class="mono">SP</td><td class="mono">7423.26</td><td class="mono">11458 / 7621.43</td><td class="mono">0.7300</td><td class="mono">2452.09 / 1013.04</td><td class="mono">7.39</td><td class="mono">199062</td><td class="mono">0</td></tr>
+              <tr><td>Carry Lookahead (CLA, m=4)</td><td class="mono">SP</td><td class="mono">1773.42</td><td class="mono">5957 / 2181.20</td><td class="mono">6.8000</td><td class="mono">1670.95 / 327.93</td><td class="mono">22.30</td><td class="mono">63669</td><td class="mono">0</td></tr>
+              <tr><td>Ripple Carry (RCA)</td><td class="mono">SP</td><td class="mono"><strong>1699.21</strong></td><td class="mono">5810 / 2020.80</td><td class="mono">6.8000</td><td class="mono">1653.32 / 301.09</td><td class="mono">20.47</td><td class="mono"><strong>58489</strong></td><td class="mono">0</td></tr>
             </tbody>
           </table>
         </div>
         <p style="font-size:0.78rem; color:#444; margin:10px 0 0;">
-          <em>T</em><sub>clk</sub> = 10&nbsp;ns, 50% target utilization, OpenRCX extraction, 10.0&nbsp;fF output load, 1,005-vector full-width gate-level VCD. Pre-layout reports standard-cell area; post-route reports active design area.
+          Identical pre/post synthesized netlist per row; unified 50% floorplan utilization, 0.55 global-placement density, <code>repair_design</code> + <code>repair_timing -setup</code>, strict 4-decimal WNS &ge; 0, OpenRCX extraction, and 1,005-vector VCD (seed <code>32'h20260401</code>, 1004/0 functional checks). Shared wrapper adds 770 <code>DFF_X1</code> cells (3481.94–3482.47&nbsp;&mu;m&sup2;) and 124–129 CTS cells (238.60–284.89&nbsp;&mu;m&sup2;). Pre-layout Cell Area includes <code>hilomap</code> tie cells.
         </p>
       </div>
     </section>
@@ -245,7 +245,7 @@
           <button class="filter-btn ideas-width-btn" data-width="32">32b (100)</button>
           <button class="filter-btn ideas-width-btn" data-width="64">64b (100)</button>
           <button class="filter-btn ideas-width-btn" data-width="128">128b (100)</button>
-          <button class="filter-btn ideas-width-btn active" data-width="256">256b (100)</button>
+          <button class="filter-btn ideas-width-btn active" data-width="256">256b (98)</button>
         </div>
         <div class="toolbar">
           <input id="ideas-search" class="search-input" type="text" placeholder="Search architecture or ID (e.g., HGGCBA, MECFA, idea3, Hysteresis)...">

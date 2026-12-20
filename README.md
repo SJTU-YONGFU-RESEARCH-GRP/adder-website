@@ -22,13 +22,13 @@
 
 ## TL;DR
 
-- **Synthesis & STA flow**: Matched-flow 45 nm Nangate45 (`Nangate45_typ.lib`) via Yosys 0.64/ABC + OpenSTA 3.1.0 (`10.0 fF` / `0.01 pF` output load); post-route signoff via OpenROAD 26Q2 + Verilator 5.022 (`1,005`-vector full-width gate-level VCD, `0` DRC)
-- **Area terminology**: Pre-layout views report **Cell Area** (standard-cell area); the **Post-Route 256-bit Physical Signoff** table (Paper Table V) reports both pre-layout **Cell Area** and post-route active **Design Area**
-- **Classic Designs**: **29** parameterized classical adders across 7 bit widths (`8`, `16`, `32`, `64`, `128`, `256`, `512` bits; 29/29 OpenSTA pass)
-- **New Ideas**: **100** exact policy-driven adders (`idea1`–`idea100` internal slug mapping) with **100/100** OpenSTA coverage across all 6 bit widths (`8`, `16`, `32`, `64`, `128`, `256` bits)
-- **Novelty & equivalence collapse**: **10** architectures classified `novel`; **78/100** undergo Yosys/ABC equivalence collapse (`1566.21 µm²` at 256-bit)
-- **256-bit Pareto frontier**: **HGGCBA** (`idea3`), **HTPEA** (`idea23`), **MECFA** (`idea11`), and **MFDTA** (`idea22`)
-- **Featured case studies**: **HGGCBA** (`idea3`, pre-ranked Joint #1, `3.6964 ns` pre-layout / `1.98 ns` post-route), **MECFA** (`idea11`, Joint #4, `novel`, `5.8808 ns` pre-layout / `6.25 ns` post-route), and **PWCFA** (`idea93`, Joint #8, `novel`, `8.5678 ns` / `1566.21 µm²` pre-layout, lowest `1861.47 µW` post-route VCD power)
+- **Synthesis & STA flow**: Dual-flow 45 nm Nangate45 (`Nangate45_typ.lib`) via Yosys 0.64 + OpenSTA 3.1.0 (`BUF_X4` input driver + `10.0 fF` output load): **Flow A** (`abc -fast`, structure-preserving) for the 29 classical baselines, and **Flow B** (default `abc`) for the 100-idea sweep; unified post-route signoff via OpenROAD 26Q2 (`0.55` GP density, `repair_design` + `repair_timing -setup`, strict 4-decimal `WNS >= 0`) + Verilator 5.022 (`1,005`-vector VCD, `1004/0` functional check, `0` DRC)
+- **Area terminology**: Pre-layout views report **Cell Area** (standard-cell area); the **Post-Route 256-bit Physical Signoff** table (Paper Table V) reports pre-layout **Cell Area**, total active **Design Area**, and **Adder-Only Area** (separating the 770 `DFF_X1` wrapper + CTS)
+- **Classic Designs**: **29** parameterized classical adders across 7 bit widths (`8`, `16`, `32`, `64`, `128`, `256`, `512` bits; `203/203` Flow A & Flow B pass)
+- **New Ideas**: **100** exact policy-driven adders (`idea1`–`idea100` internal slug mapping) with **598/600** Flow B OpenSTA coverage (`100/100` at `8–128b`, `98/100` at `256b`; `idea12`/`idea13` hit `TIMEOUT_7200` at 256b)
+- **Novelty & equivalence collapse**: **10** architectures classified `novel`; **78/98** completing Flow B 256-bit designs converge to `1566.21 µm²` (`8.2579–9.2437 ns`), whereas **0/38** completing Flow A 256-bit designs share identical cell areas (`62/100` timeout at `120 s`)
+- **256-bit Pareto frontier (Flow B)**: **HGGCBA** (`idea3`), **HTPEA** (`idea23`), **MECFA** (`idea11`), and **MFDTA** (`idea22`)
+- **Featured case studies**: **HGGCBA** (`idea3`, Balanced `#2` / Pure PPA `#1`, `m=4: 3.6832 ns` Flow B / `m=16: 1.5213 ns` Flow A pre-layout, `1.4000 ns` & lowest `4.51 pJ·ns` adder-only EDP post-route), **MECFA** (`idea11`, Balanced `#3`, `novel`, `5.8663 ns` pre / `4.8998 ns` post Flow B), and **PWCFA** (`idea93`, Balanced `#5`, `novel`, `8.5514 ns` / `1566.21 µm²` pre, lowest `242.14 µW` adder-only & `1571.27 µW` total power post-route)
 - **Frontend stack**: Static HTML5, CSS3, and vanilla JavaScript (`index.html`, `design.html`, `idea.html`, `app.js`, `styles.css`, `.nojekyll`) deployed on GitHub Pages
 
 ## Table of contents
@@ -135,8 +135,8 @@ All website views are backed by [`data.json`](data.json), verified directly agai
 | Collection | Entries | Bit widths covered | Key verified highlights |
 | --- | --- | --- | --- |
 | `classical` | 29 | `8`, `16`, `32`, `64`, `128`, `256`, `512` (29/29) | Standardized Nangate45 + OpenSTA baselines, Mermaid diagrams, references |
-| `ideas` | 100 | `8`, `16`, `32`, `64`, `128`, `256` (100/100) | 10 `novel` ideas; 78 ABC-collapsed (`1566.21 µm²` @ 256b); 4 2-D Pareto @ 256b |
-| `champions` | 3 | `8`–`256` | `idea3` (`3.6964 ns`), `idea11` (`5.8808 ns`), `idea93` (`8.5678 ns`) @ 256b |
+| `ideas` | 100 | `8`, `16`, `32`, `64`, `128` (`100/100`), `256` (`98/100`) | 10 `novel` ideas; 78/98 Flow B collapsed (`1566.21 µm²` @ 256b); 4 2-D Pareto @ 256b |
+| `champions` | 3 | `8`–`256` | `idea3` (`3.6832 ns`), `idea11` (`5.8663 ns`), `idea93` (`8.5514 ns`) @ 256b (Flow B) |
 | `keywords` | 5 groups | Corpus-wide (`idea1`–`idea100`) | 6 terms per category across Carry-Path, Control, Stateful, Local, Verification |
 
 ### JSON schema
