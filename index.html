@@ -180,18 +180,18 @@
             </thead>
             <tbody>
               <tr><td><strong>HGGCBA (m=16)</strong></td><td class="mono">SP</td><td class="mono">1969.46</td><td class="mono">5858 / 2098.47</td><td class="mono">1.4000</td><td class="mono">1602.60 / 321.80</td><td class="mono"><strong>4.51</strong></td><td class="mono">62684</td><td class="mono">0</td></tr>
-              <tr><td><strong>MECFA (m=4)</strong></td><td class="mono">DEF</td><td class="mono">1767.84</td><td class="mono">5802 / 2021.60</td><td class="mono">4.8998</td><td class="mono">1599.74 / 274.59</td><td class="mono">13.47</td><td class="mono">58937</td><td class="mono">0</td></tr>
-              <tr><td><strong>PWCFA (m=4)</strong></td><td class="mono">DEF</td><td class="mono">1796.03</td><td class="mono"><strong>5726</strong> / <strong>1965.21</strong></td><td class="mono">7.7484</td><td class="mono"><strong>1571.27</strong> / <strong>242.14</strong></td><td class="mono">18.75</td><td class="mono">59547</td><td class="mono">0</td></tr>
-              <tr><td>Carry Select (CSLA, m=8)</td><td class="mono">SP</td><td class="mono">3206.36</td><td class="mono">7160 / 3373.41</td><td class="mono">1.8000</td><td class="mono">1942.85 / 569.29</td><td class="mono">10.24</td><td class="mono">77516</td><td class="mono">0</td></tr>
+              <tr><td><strong>MECFA (m=4)</strong></td><td class="mono">DEF</td><td class="mono">1767.84</td><td class="mono">5802 / 2021.60</td><td class="mono">4.8998</td><td class="mono">1599.74 / 274.59</td><td class="mono">13.45</td><td class="mono">58937</td><td class="mono">0</td></tr>
+              <tr><td><strong>PWCFA (m=4)</strong></td><td class="mono">DEF</td><td class="mono">1796.03</td><td class="mono"><strong>5726</strong> / <strong>1965.21</strong></td><td class="mono">7.7484</td><td class="mono"><strong>1571.27</strong> / <strong>242.14</strong></td><td class="mono">18.76</td><td class="mono">59547</td><td class="mono">0</td></tr>
+              <tr><td>Carry Select (CSLA, m=8)</td><td class="mono">SP</td><td class="mono">3206.36</td><td class="mono">7160 / 3373.41</td><td class="mono">1.8000</td><td class="mono">1942.85 / 569.29</td><td class="mono">10.25</td><td class="mono">77516</td><td class="mono">0</td></tr>
               <tr><td>Knowles [2,2,&hellip;,2,1]</td><td class="mono">SP</td><td class="mono">6732.19</td><td class="mono">10799 / 6966.81</td><td class="mono"><strong>0.6947</strong></td><td class="mono">2354.66 / 918.96</td><td class="mono">6.38</td><td class="mono">177283</td><td class="mono">0</td></tr>
-              <tr><td>Kogge&ndash;Stone</td><td class="mono">SP</td><td class="mono">7423.26</td><td class="mono">11458 / 7621.43</td><td class="mono">0.7300</td><td class="mono">2452.09 / 1013.04</td><td class="mono">7.39</td><td class="mono">199062</td><td class="mono">0</td></tr>
+              <tr><td>Kogge&ndash;Stone</td><td class="mono">SP</td><td class="mono">7423.26</td><td class="mono">11458 / 7621.43</td><td class="mono">0.7300</td><td class="mono">2452.09 / 1013.04</td><td class="mono">7.40</td><td class="mono">199062</td><td class="mono">0</td></tr>
               <tr><td>Carry Lookahead (CLA, m=4)</td><td class="mono">SP</td><td class="mono">1773.42</td><td class="mono">5957 / 2181.20</td><td class="mono">6.8000</td><td class="mono">1670.95 / 327.93</td><td class="mono">22.30</td><td class="mono">63669</td><td class="mono">0</td></tr>
               <tr><td>Ripple Carry (RCA)</td><td class="mono">SP</td><td class="mono"><strong>1699.21</strong></td><td class="mono">5810 / 2020.80</td><td class="mono">6.8000</td><td class="mono">1653.32 / 301.09</td><td class="mono">20.47</td><td class="mono"><strong>58489</strong></td><td class="mono">0</td></tr>
             </tbody>
           </table>
         </div>
         <p style="font-size:0.78rem; color:#444; margin:10px 0 0;">
-          Identical pre/post synthesized netlist per row; unified 50% floorplan utilization, 0.55 global-placement density, <code>repair_design</code> + <code>repair_timing -setup</code>, strict 4-decimal WNS &ge; 0, OpenRCX extraction, and 1,005-vector VCD (seed <code>32'h20260401</code>, 1004/0 functional checks). Shared wrapper adds 770 <code>DFF_X1</code> cells (3481.94–3482.47&nbsp;&mu;m&sup2;) and 124–129 CTS cells (238.60–284.89&nbsp;&mu;m&sup2;). Pre-layout Cell Area includes <code>hilomap</code> tie cells.
+          Identical pre/post synthesized netlist per row; unified 50% floorplan utilization, 0.55 global-placement density, <code>repair_design</code> + <code>repair_timing -setup</code>, strict 4-decimal WNS &ge; 0, OpenRCX extraction, and 1,005-vector VCD (seed <code>32'h20260401</code>, 1004/0 functional checks). Shared wrapper adds 770 <code>DFF_X1</code> cells (3481.94–3482.47&nbsp;&mu;m&sup2;), 124–129 CTS cells (238.60–284.89&nbsp;&mu;m&sup2;), and 37.97–69.21&nbsp;&mu;m&sup2; of tapcells (included in Design Area). Pre-layout Cell Area includes <code>hilomap</code> tie cells.
         </p>
       </div>
     </section>
@@ -245,7 +245,7 @@
           <button class="filter-btn ideas-width-btn" data-width="32">32b (100)</button>
           <button class="filter-btn ideas-width-btn" data-width="64">64b (100)</button>
           <button class="filter-btn ideas-width-btn" data-width="128">128b (100)</button>
-          <button class="filter-btn ideas-width-btn active" data-width="256">256b (98)</button>
+          <button class="filter-btn ideas-width-btn active" data-width="256">256b (100)</button>
         </div>
         <div class="toolbar">
           <input id="ideas-search" class="search-input" type="text" placeholder="Search architecture or ID (e.g., HGGCBA, MECFA, idea3, Hysteresis)...">
