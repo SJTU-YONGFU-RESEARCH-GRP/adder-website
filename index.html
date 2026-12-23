@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
+  <div id="ff-progress-bar" class="ff-progress-bar"></div>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand-group" href="#database">
@@ -16,9 +17,14 @@
         </div>
         <div class="brand-meta">
           <span class="brand-name">Open Arithmetic Benchmarks</span>
+          <span class="brand-sub">SJTU-YONGFU-RESEARCH-GRP &middot; 29 Classical Baselines &amp; 100 Policy-Driven Adders</span>
         </div>
       </a>
       <div class="header-actions">
+        <button id="ff-tour-btn" class="btn-neo btn-lime" title="Interactive Guided Tour">
+          <span>&#129517;</span>
+          <span>Tour</span>
+        </button>
         <button id="open-compare-btn" class="btn-neo btn-yellow" title="Compare up to 3 architectures (Keyboard: C)">
           <span>&#9878; Compare</span>
           <span id="compare-count-badge" class="badge-count">3</span>
@@ -42,14 +48,58 @@
   </nav>
 
   <main class="container">
-    <div style="background:var(--paper); border:1.5px solid var(--ink); border-radius:10px; padding:8px 14px; margin-bottom:14px; font-size:0.8rem; font-weight:700; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+    <div class="flow-banner">
       <span>Matched Flow: 45&nbsp;nm Nangate45 &middot; Yosys 0.64 &middot; OpenSTA 3.1.0 (BUF_X4 + 10.0&nbsp;fF; Flow A classic / Flow B ideas) &middot; OpenROAD 26Q2 + Verilator 5.022 (0.55 density, 1,005-vec VCD, 0 DRC)</span>
-      <span class="mono" style="font-size:0.74rem; color:#444;">Pre-layout: Cell Area &middot; Post-route: Design Area</span>
+      <span class="mono" style="font-size:0.74rem; color:var(--ink-muted);">Pre-layout: Cell Area &middot; Post-route: Design Area</span>
     </div>
     <!-- CLASSICAL DATABASE -->
     <section id="tab-database" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card accent-cyan">
+          <div class="kpi-label">Classical Baselines</div>
+          <div class="kpi-val">29</div>
+          <div class="kpi-sub">5 families across 8–512 bits (203 matched runs)</div>
+        </div>
+        <div class="kpi-card accent-yellow">
+          <div class="kpi-label">Discovered Architectures</div>
+          <div class="kpi-val">100</div>
+          <div class="kpi-sub">Exact hybrid-policy RTL audited 100/100</div>
+        </div>
+        <div class="kpi-card accent-purple">
+          <div class="kpi-label">Synthesis Collapse @ 256b</div>
+          <div class="kpi-val">78 / 100</div>
+          <div class="kpi-sub">Collapsing to CLA-equivalent gate netlists</div>
+        </div>
+        <div class="kpi-card accent-lime">
+          <div class="kpi-label">256-bit Pareto Champions</div>
+          <div class="kpi-val">4</div>
+          <div class="kpi-sub">HGGCBA, MECFA, PWCFA &amp; idea22</div>
+        </div>
+      </div>
+
       <div class="section-card">
-        <h2>Classic Design (512-bit Comparison)</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 style="margin:0;">Classic Design (<span id="db-width-title">512</span>-bit Comparison)</h2>
+          <button id="db-export-csv" class="btn-mini" title="Export filtered table as CSV">Export CSV</button>
+        </div>
+        <div class="toolbar">
+          <span style="font-weight:800; font-size:0.84rem;">Width:</span>
+          <button class="filter-btn db-width-btn" data-width="8">8b</button>
+          <button class="filter-btn db-width-btn" data-width="16">16b</button>
+          <button class="filter-btn db-width-btn" data-width="32">32b</button>
+          <button class="filter-btn db-width-btn" data-width="64">64b</button>
+          <button class="filter-btn db-width-btn" data-width="128">128b</button>
+          <button class="filter-btn db-width-btn" data-width="256">256b</button>
+          <button class="filter-btn db-width-btn active" data-width="512">512b</button>
+        </div>
+        <div class="filter-row">
+          <button class="filter-btn db-family-btn active" data-family="all">All (29)</button>
+          <button class="filter-btn db-family-btn" data-family="prefix">Parallel-Prefix (8)</button>
+          <button class="filter-btn db-family-btn" data-family="lookahead">Lookahead &amp; Speculative (7)</button>
+          <button class="filter-btn db-family-btn" data-family="linear">Linear &amp; Block-Carry (6)</button>
+          <button class="filter-btn db-family-btn" data-family="redundant">Redundant &amp; BCD (4)</button>
+          <button class="filter-btn db-family-btn" data-family="tree">Tree &amp; Serial (4)</button>
+        </div>
         <div class="toolbar">
           <input id="db-search" class="search-input" type="text" placeholder="Search classical adder (e.g., Kogge Stone, Brent Kung, Carry Select)...">
         </div>
@@ -58,10 +108,10 @@
             <thead>
               <tr>
                 <th data-sort="name">Architecture</th>
-                <th data-sort="area_512">Cell Area 512b (&mu;m&sup2;)</th>
-                <th data-sort="freq_512_mhz">Speed 512b (MHz)</th>
-                <th data-sort="delay_512_ns">Delay 512b (ns)</th>
-                <th data-sort="power_512_mw">Power 512b (mW)</th>
+                <th data-sort="area">Cell Area <span class="db-w-lbl">512b</span> (&mu;m&sup2;)</th>
+                <th data-sort="freq">Speed <span class="db-w-lbl">512b</span> (MHz)</th>
+                <th data-sort="delay">Delay <span class="db-w-lbl">512b</span> (ns)</th>
+                <th data-sort="power">Power <span class="db-w-lbl">512b</span> (mW)</th>
                 <th>Compare</th>
               </tr>
             </thead>
@@ -76,7 +126,7 @@
       <div class="section-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h2 style="margin:0;">Pareto Analysis: Cell Area vs. Delay</h2>
-          <span class="tag tag-yellow">Paper Fig. 5</span>
+          <span class="tag tag-yellow">Nangate45 + OpenSTA</span>
         </div>
         <p class="section-sub">
           Matched-flow pre-layout synthesis &amp; timing across <strong>Classic Designs</strong> (8–512b), <strong>Discovered Architectures</strong> (8–256b), and <strong>Combined</strong>. Click any bubble to inspect its full details.
@@ -150,7 +200,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h2 style="margin:0;">Case-Study Width Scaling (8-bit to 256-bit Pre-Layout Delay)</h2>
           <div style="display:flex; gap:8px; align-items:center;">
-            <span class="tag tag-cyan">Paper Fig. 7</span>
+            <span class="tag tag-cyan">8b &rarr; 256b</span>
             <button class="btn-mini" onclick="exportChartSvg('#scaling-chart svg', 'adder_champion_scaling.svg')">Export SVG</button>
           </div>
         </div>
@@ -161,7 +211,7 @@
       <div class="section-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h2 style="margin:0;">Post-Route 256-bit Physical Signoff</h2>
-          <span class="tag tag-lime">Paper Table V</span>
+          <span class="tag tag-lime">OpenROAD 26Q2 &middot; 0 DRC</span>
         </div>
         <div class="table-wrap" style="margin-top:10px;">
           <table style="font-size:0.78rem;">
@@ -254,6 +304,7 @@
           <button class="filter-btn" data-filter="pareto">Pareto</button>
           <button class="filter-btn" data-filter="noncollapsed">Non-Collapsed</button>
           <button class="filter-btn" data-filter="sta">Has STA @ Width</button>
+          <button id="ideas-export-csv" class="btn-mini" style="margin-left:auto;" title="Export ranked leaderboard as CSV">Export CSV</button>
         </div>
         <div class="table-wrap">
           <table id="ideas-table">
@@ -281,7 +332,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h2 style="margin:0;">Joint Preset Sensitivity &amp; Rank Trajectories</h2>
           <div style="display:flex; gap:8px; align-items:center;">
-            <span class="tag tag-yellow">Paper Fig. 4</span>
+            <span class="tag tag-yellow">4 Preset Regimes</span>
             <button class="btn-mini" onclick="exportChartSvg('#preset-chart svg', `adder_joint_presets_${ideasWidth}b.svg`)">Export SVG</button>
           </div>
         </div>
@@ -296,7 +347,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h2 style="margin:0;">Common Policy-Driven Adder Architecture &amp; Keyword Taxonomy</h2>
           <div style="display:flex; gap:8px; align-items:center;">
-            <span class="tag tag-cyan">Paper Fig. 3</span>
+            <span class="tag tag-cyan">100 Policy Adders</span>
             <button class="btn-mini" onclick="exportChartSvg('#taxonomy-arch-svg', 'adder_policy_architecture.svg')">Export SVG</button>
           </div>
         </div>
@@ -386,6 +437,27 @@
           <tbody></tbody>
         </table>
       </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>ADDER</strong> &mdash; Open Arithmetic Benchmark &amp; Automated Discovery Framework &middot; SJTU Yongfu Research Group</span>
+      <span>
+        <a href="https://github.com/SJTU-YONGFU-RESEARCH-GRP/adder-website" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        &middot;
+        <a href="#database" onclick="switchTab('database'); return false;">Classic Design</a>
+        &middot;
+        <a href="#ideas" onclick="switchTab('ideas'); return false;">New Ideas</a>
+        &middot;
+        <a href="#benchmarking" onclick="switchTab('benchmarking'); return false;">Pareto Analysis</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="ff-float-nav">
+    <div class="ff-float-btns">
+      <button id="ff-top-btn" class="btn-neo btn-yellow" title="Back to Top">&uarr; Top</button>
     </div>
   </div>
 

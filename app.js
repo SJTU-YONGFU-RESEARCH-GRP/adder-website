@@ -1,6 +1,40 @@
 let DATA = null;
 let selectedCompare = ['idea3', 'idea11', 'idea93'];
-let dbSort = { key: 'freq_512_mhz', asc: false };
+let dbSort = { key: 'freq', asc: false };
+let dbWidth = 512;
+let dbFamily = 'all';
+
+const CLASSICAL_FAMILY = {
+  db_kogge_stone: 'prefix',
+  db_brent_kung: 'prefix',
+  db_brent_kung_hybrid: 'prefix',
+  db_han_carlson: 'prefix',
+  db_knowles: 'prefix',
+  db_ladner_fischer: 'prefix',
+  db_lynch_swartzlander: 'prefix',
+  db_sparse_kogge_stone: 'prefix',
+  db_carry_lookahead: 'lookahead',
+  db_ling: 'lookahead',
+  db_radix_cla: 'lookahead',
+  db_carry_generate_propagate: 'lookahead',
+  db_carry_select: 'lookahead',
+  db_conditional_sum: 'lookahead',
+  db_vedic: 'lookahead',
+  db_ripple_carry: 'linear',
+  db_carry_chain: 'linear',
+  db_carry_bypass: 'linear',
+  db_carry_skip: 'linear',
+  db_carry_completion_sensing: 'linear',
+  db_manchester: 'linear',
+  db_carry_save: 'redundant',
+  db_redundant_binary: 'redundant',
+  db_bcd: 'redundant',
+  db_carry_lookahead_bcd: 'redundant',
+  db_serial: 'tree',
+  db_error_correcting: 'tree',
+  db_dadda_tree: 'tree',
+  db_wallace_tree: 'tree'
+};
 let ideasSort = { key: 'dyn_rank', asc: true };
 let ideasFilter = 'all';
 let ideasWidth = 256;
@@ -50,7 +84,17 @@ async function fetchGitHubStars() {
 function switchTab(tabName) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabName}`));
+  if (window.location.hash !== `#${tabName}`) {
+    history.replaceState(null, '', `#${tabName}`);
+  }
 }
+
+window.addEventListener('hashchange', () => {
+  const hash = window.location.hash.replace('#', '');
+  if (['database', 'ideas', 'benchmarking', 'taxonomy'].includes(hash)) {
+    switchTab(hash);
+  }
+});
 
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -104,30 +148,71 @@ function renderChampions() {
   }).join('');
 }
 
-function renderDbTable() {
+function getDbRowMetrics(r) {
+  const s = (r.scaling || []).find(x => x.width === dbWidth);
+  return {
+    area: s ? s.area : (dbWidth === 512 ? r.area_512 : null),
+    freq: s ? s.freq : (dbWidth === 512 ? r.freq_512_mhz : null),
+    delay: s ? s.delay : (dbWidth === 512 ? r.delay_512_ns : null),
+    power: s ? s.power : (dbWidth === 512 ? r.power_512_mw : null),
+  };
+}
+
+function getFilteredDbRows() {
   const q = (document.getElementById('db-search').value || '').toLowerCase();
-  const rows = DATA.classical
-    .filter(r => r.name.toLowerCase().includes(q))
+  return DATA.classical
+    .filter(r => (dbFamily === 'all' || CLASSICAL_FAMILY[r.slug] === dbFamily) && r.name.toLowerCase().includes(q))
+    .map(r => ({ ...r, _m: getDbRowMetrics(r) }))
     .sort((a, b) => {
-      const va = a[dbSort.key], vb = b[dbSort.key];
-      if (typeof va === 'string') return dbSort.asc ? va.localeCompare(vb) : vb.localeCompare(va);
+      if (dbSort.key === 'name') {
+        return dbSort.asc ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name);
+      }
+      const va = a._m[dbSort.key];
+      const vb = b._m[dbSort.key];
+      if (va == null && vb == null) return 0;
+      if (va == null) return 1;
+      if (vb == null) return -1;
       return dbSort.asc ? va - vb : vb - va;
     });
+}
 
+function renderDbTable() {
+  const titleEl = document.getElementById('db-width-title');
+  if (titleEl) titleEl.textContent = String(dbWidth);
+  document.querySelectorAll('.db-w-lbl').forEach(el => { el.textContent = `${dbWidth}b`; });
+
+  const rows = getFilteredDbRows();
   document.querySelector('#db-table tbody').innerHTML = rows.map(r => {
     const isAdded = selectedCompare.includes(r.slug);
+    const m = r._m;
     return `
       <tr>
-        <td><a href="design.html?slug=${r.slug}" style="font-weight:800; color:var(--ink); text-decoration:underline; text-decoration-color:var(--cyan); text-underline-offset:3px;">${r.name}</a></td>
-        <td class="mono">${r.area_512 != null ? r.area_512.toFixed(2) : '—'}</td>
-        <td class="mono">${r.freq_512_mhz != null ? r.freq_512_mhz.toFixed(1) : '—'}</td>
-        <td class="mono">${r.delay_512_ns != null ? r.delay_512_ns.toFixed(2) : '—'}</td>
-        <td class="mono">${r.power_512_mw != null ? r.power_512_mw.toFixed(2) : '—'}</td>
+        <td><a href="design.html?slug=${r.slug}" class="design-link">${r.name}</a></td>
+        <td class="num">${m.area != null ? m.area.toFixed(2) : '—'}</td>
+        <td class="num">${m.freq != null ? m.freq.toFixed(1) : '—'}</td>
+        <td class="num">${m.delay != null ? m.delay.toFixed(2) : '—'}</td>
+        <td class="num">${m.power != null ? m.power.toFixed(2) : '—'}</td>
         <td><button class="btn-mini ${isAdded ? 'added' : ''}" onclick="toggleCompare('${r.slug}')">${isAdded ? 'Added' : '+ Compare'}</button></td>
       </tr>
     `;
   }).join('');
 }
+
+document.querySelectorAll('.db-width-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    dbWidth = Number(btn.dataset.width);
+    document.querySelectorAll('.db-width-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderDbTable();
+  });
+});
+
+document.querySelectorAll('.db-family-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    dbFamily = btn.dataset.family;
+    document.querySelectorAll('.db-family-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderDbTable();
+  });
+});
 
 document.getElementById('db-search').addEventListener('input', renderDbTable);
 document.querySelectorAll('#db-table th[data-sort]').forEach(th => {
@@ -1107,5 +1192,132 @@ document.addEventListener('keydown', e => {
     modal.classList.remove('open');
   }
 });
+
+function downloadCsv(filename, headers, rows) {
+  const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const csv = [headers.map(esc).join(','), ...rows.map(r => r.map(esc).join(','))].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+const dbExportBtn = document.getElementById('db-export-csv');
+if (dbExportBtn) {
+  dbExportBtn.addEventListener('click', () => {
+    const rows = getFilteredDbRows();
+    downloadCsv(
+      `adder_classical_${dbWidth}b_${dbFamily}.csv`,
+      ['Architecture', 'Family', 'Width_bits', 'Cell_Area_um2', 'Speed_MHz', 'Delay_ns', 'Power_mW'],
+      rows.map(r => [r.name, CLASSICAL_FAMILY[r.slug] || 'other', dbWidth, r._m.area?.toFixed(2) ?? '', r._m.freq?.toFixed(1) ?? '', r._m.delay?.toFixed(2) ?? '', r._m.power?.toFixed(2) ?? ''])
+    );
+  });
+}
+
+const ideasExportBtn = document.getElementById('ideas-export-csv');
+if (ideasExportBtn) {
+  ideasExportBtn.addEventListener('click', () => {
+    const q = (document.getElementById('ideas-search').value || '').toLowerCase();
+    const rows = computeDynamicIdeas().filter(r => {
+      const mText = r.name.toLowerCase().includes(q) || r.slug.toLowerCase().includes(q);
+      if (!mText) return false;
+      if (ideasFilter === 'novel') return r.decision === 'novel';
+      if (ideasFilter === 'pareto') return r.dyn_pareto;
+      if (ideasFilter === 'noncollapsed') return !r.collapsed_cla;
+      if (ideasFilter === 'sta') return r.has_sta_w;
+      return true;
+    });
+    downloadCsv(
+      `adder_ideas_${ideasWidth}b.csv`,
+      ['Rank', 'ID', 'Name', 'Joint_Score', 'Novelty', 'PPA_Score', 'Area_um2', 'Delay_ns', 'Fmax_MHz', 'Power_mW', 'Decision', 'Collapsed_CLA'],
+      rows.map(r => [r.dyn_rank, r.slug, r.name, r.dyn_joint.toFixed(4), r.nov_score.toFixed(3), r.dyn_ppa.toFixed(4), r.dyn_area?.toFixed(2) ?? '', r.dyn_delay?.toFixed(4) ?? '', r.dyn_fmax?.toFixed(2) ?? '', r.dyn_power?.toFixed(4) ?? '', r.decision, r.collapsed_cla])
+    );
+  });
+}
+
+// Progress Bar & Back-to-Top
+const progressBar = document.getElementById('ff-progress-bar');
+const topBtn = document.getElementById('ff-top-btn');
+window.addEventListener('scroll', () => {
+  if (!progressBar) return;
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  progressBar.style.width = max > 0 ? `${Math.min(100, (window.scrollY / max) * 100)}%` : '0%';
+}, { passive: true });
+if (topBtn) {
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+// 5-Step Guided Tour
+const TOUR_STEPS = [
+  { tab: 'database', sel: '#tab-database .kpi-grid', title: '1/5 Benchmark Overview', body: 'Explore 29 classical adder baselines (8–512 bits) and 100 policy-driven architectures synthesized under a matched 45 nm Nangate45 + OpenSTA 3.1.0 flow.' },
+  { tab: 'database', sel: '#db-table', title: '2/5 Classic Design Matrix', body: 'Switch between 8-bit and 512-bit widths, filter by arithmetic family, sort any PPA column, or click any architecture to view its block diagram and Verilog RTL.' },
+  { tab: 'ideas', sel: '#tab-ideas .section-card', title: '3/5 Joint PPA + Novelty Leaderboard', body: 'Adjust the Novelty, Speed, Area, and Power weights or choose a preset to see how rankings shift across all 100 discovered architectures.' },
+  { tab: 'benchmarking', sel: '#pareto-chart', title: '4/5 Interactive Pareto Frontier', body: 'Switch axes (Area, Power, Energy/PDP vs. Delay), toggle Log/Linear scales, zoom in, and click any bubble to inspect its metrics and compare.' },
+  { tab: 'taxonomy', sel: '#taxonomy-arch-svg', title: '5/5 Policy-Driven Architecture', body: 'Inspect how local carry features, stateful context, and deterministic control policies compose exact carry-evaluation paths across the 100 ideas.' }
+];
+
+function startTour() {
+  let idx = 0;
+  const spot = document.createElement('div');
+  spot.className = 'ff-tour-spotlight';
+  const card = document.createElement('div');
+  card.className = 'ff-tour-card';
+  document.body.append(spot, card);
+
+  function cleanup() {
+    spot.remove();
+    card.remove();
+  }
+
+  function renderStep() {
+    const step = TOUR_STEPS[idx];
+    switchTab(step.tab);
+    requestAnimationFrame(() => {
+      const target = document.querySelector(step.sel);
+      if (!target) { cleanup(); return; }
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => {
+        const r = target.getBoundingClientRect();
+        const pad = 6;
+        spot.style.top = `${Math.max(4, r.top - pad)}px`;
+        spot.style.left = `${Math.max(4, r.left - pad)}px`;
+        spot.style.width = `${Math.min(window.innerWidth - 8, r.width + pad * 2)}px`;
+        spot.style.height = `${Math.min(window.innerHeight - 8, r.height + pad * 2)}px`;
+
+        const cw = Math.min(360, window.innerWidth - 24);
+        card.style.width = `${cw}px`;
+        const topPos = r.bottom + 14 + 170 < window.innerHeight ? r.bottom + 14 : Math.max(12, r.top - 180);
+        card.style.top = `${topPos}px`;
+        card.style.left = `${Math.max(12, Math.min(window.innerWidth - cw - 12, r.left))}px`;
+
+        card.innerHTML = `
+          <div class="ff-tour-head">
+            <span class="tag tag-yellow">Guided Tour</span>
+            <button class="ff-tour-close" aria-label="Close Tour">&times;</button>
+          </div>
+          <h4 class="ff-tour-title">${step.title}</h4>
+          <p class="ff-tour-body">${step.body}</p>
+          <div class="ff-tour-actions">
+            <button class="btn-mini" id="tour-prev" ${idx === 0 ? 'disabled' : ''}>&larr; Prev</button>
+            <span class="mono" style="font-size:0.75rem;">${idx + 1} / ${TOUR_STEPS.length}</span>
+            <button class="btn-mini" id="tour-next">${idx === TOUR_STEPS.length - 1 ? 'Finish' : 'Next &rarr;'}</button>
+          </div>
+        `;
+        card.querySelector('.ff-tour-close').onclick = cleanup;
+        card.querySelector('#tour-prev').onclick = () => { if (idx > 0) { idx--; renderStep(); } };
+        card.querySelector('#tour-next').onclick = () => {
+          if (idx < TOUR_STEPS.length - 1) { idx++; renderStep(); } else { cleanup(); }
+        };
+      }, 260);
+    });
+  }
+  renderStep();
+}
+
+const tourBtn = document.getElementById('ff-tour-btn');
+if (tourBtn) tourBtn.addEventListener('click', startTour);
 
 init();
