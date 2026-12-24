@@ -346,7 +346,7 @@
     },
     {
       "slug": "db_carry_bypass",
-      "name": "Carry Bypass",
+      "name": "Carry Bypass / Skip",
       "kind": "classical",
       "area_512": 3839.71,
       "freq_512_mhz": 49.81,
@@ -451,243 +451,7 @@
         "Carry Bypass: `358600 um^2`, `16.00 ns`, `62.5 MHz`, `1793.00 mW`",
         "CLA: `256000 um^2`, `8.00 ns`, `125.0 MHz`, `1280.00 mW`"
       ],
-      "impl_notes": [
-        "bypass selector delay and propagate-tree fan-in can dominate block boundaries,",
-        "architecture quality is sensitive to block partitioning strategy,",
-        "synthesis results should be checked against RCA and Carry Skip under identical constraints."
-      ],
-      "has_sta": true
-    },
-    {
-      "slug": "db_carry_chain",
-      "name": "Carry Chain",
-      "kind": "classical",
-      "area_512": 3338.83,
-      "freq_512_mhz": 61.06,
-      "power_512_mw": 0.415,
-      "delay_512_ns": 16.3784,
-      "overview": "The `carry_chain_adder` is a parameterized Verilog module implementing a simple carry-chain adder, which is essentially a ripple carry adder where carries propagate sequentially through a chain of full adders. This is the simplest adder implementation and serves as a baseline for comparison with more complex adder architectures.",
-      "characteristics": [
-        "**Logic Depth**: O(n) - worst case delay grows linearly with width",
-        "**Area**: Minimal - only full adders, no extra logic",
-        "**Speed**: Slow - sequential carry propagation creates long critical path",
-        "**Power**: Low - minimal switching activity",
-        "**Wiring**: Simple - straightforward sequential connections",
-        "**Predictability**: High - deterministic delay path"
-      ],
-      "use_cases": [
-        "Small adders (≤16 bits) where delay is not critical",
-        "Area-constrained designs where minimal logic is required",
-        "Educational purposes to understand basic adder operation",
-        "Baseline implementation for comparing with optimized adders",
-        "Applications where worst-case delay is acceptable",
-        "Low-power designs where switching activity must be minimized"
-      ],
-      "mermaid": "flowchart LR\n  n0[Cin] --> n1[Carry cell zero]\n  n1 -->|carry one| n2[Carry cell one]\n  n2 -->|carry two| n3[Carry cell two]\n  n3 -->|carry last| n4[Carry cell last]\n\n  n5[A bus] --> n1\n  n6[B bus] --> n1\n  n5 --> n2\n  n6 --> n2\n  n5 --> n3\n  n6 --> n3\n  n5 --> n4\n  n6 --> n4\n\n  n1 --> n7[S0]\n  n2 --> n8[S1]\n  n3 --> n9[S2]\n  n4 --> n10[S N-1]\n  n4 --> n11[Cout]",
-      "scaling": [
-        {
-          "width": 8,
-          "area": 57.19,
-          "delay": 0.2985,
-          "freq": 3350.08,
-          "power": 0.0067,
-          "cells": 57
-        },
-        {
-          "width": 16,
-          "area": 111.19,
-          "delay": 0.5537,
-          "freq": 1806.03,
-          "power": 0.0133,
-          "cells": 107
-        },
-        {
-          "width": 32,
-          "area": 217.59,
-          "delay": 1.0642,
-          "freq": 939.67,
-          "power": 0.0263,
-          "cells": 203
-        },
-        {
-          "width": 64,
-          "area": 422.41,
-          "delay": 2.0851,
-          "freq": 479.59,
-          "power": 0.0521,
-          "cells": 395
-        },
-        {
-          "width": 128,
-          "area": 848.01,
-          "delay": 4.127,
-          "freq": 242.31,
-          "power": 0.104,
-          "cells": 779
-        },
-        {
-          "width": 256,
-          "area": 1699.21,
-          "delay": 8.2108,
-          "freq": 121.79,
-          "power": 0.208,
-          "cells": 1547
-        },
-        {
-          "width": 512,
-          "area": 3338.83,
-          "delay": 16.3784,
-          "freq": 61.06,
-          "power": 0.415,
-          "cells": 3083
-        }
-      ],
-      "references": [
-        {
-          "id": "R8",
-          "text": "M. D. Ercegovac and T. Lang, Digital Arithmetic. San Francisco, CA, USA: Morgan Kaufmann, 2003. [Online]. Available: https://www.sciencedirect.com/science/book/9781558607989",
-          "url": "https://www.sciencedirect.com/science/book/9781558607989"
-        },
-        {
-          "id": "R27",
-          "text": "P. Zicari and S. Perri, \"A fast carry chain adder for Virtex-5 FPGAs,\" in 2010 15th IEEE Mediterranean Electrotechnical Conference (MELECON), 2010, pp. 304-308. DOI: 10.1109/MELCON.2010.5476275",
-          "url": "https://doi.org/10.1109/MELCON.2010.5476275"
-        },
-        {
-          "id": "R28",
-          "text": "A. Burg, F. K. Girkaynak, H. Kaeslin, and W. Fichtner, \"Variable delay ripple carry adder with carry chain interrupt detection,\" in Proceedings of the 2003 International Symposium on Circuits and Systems, 2003 (ISCAS '03), vol. 5, 2003, pp. V-113-V-116. DOI: 10.1109/ISCAS.2003.1206202",
-          "url": "https://doi.org/10.1109/ISCAS.2003.1206202"
-        }
-      ],
-      "complexity": [
-        "**Delay**: `O(N)` due to serial carry dependency",
-        "**Area**: `O(N)` with low constant overhead",
-        "**Wiring**: local nearest-neighbor carry links, generally routing-friendly",
-        "Carry Chain: `307200 um^2`, `16.00 ns`, `62.5 MHz`, `1536.00 mW`",
-        "Ripple Carry: `307200 um^2`, `16.00 ns`, `62.5 MHz`, `1536.00 mW`",
-        "CLA: `256000 um^2`, `8.00 ns`, `125.0 MHz`, `1280.00 mW`"
-      ],
-      "impl_notes": [
-        "carry path locality is the dominant timing lever,",
-        "this architecture generally scales linearly in delay with width,",
-        "excellent baseline for validating correctness and integration."
-      ],
-      "has_sta": true
-    },
-    {
-      "slug": "db_carry_completion_sensing",
-      "name": "Carry Completion Sensing",
-      "kind": "classical",
-      "area_512": 3338.83,
-      "freq_512_mhz": 61.06,
-      "power_512_mw": 0.415,
-      "delay_512_ns": 16.3784,
-      "overview": "The `carry_completion_sensing_adder` (CCSA) is a parameterized Verilog module implementing a carry completion sensing adder that detects when the addition operation is complete. This adder extends a ripple carry adder with completion detection logic, making it useful in asynchronous circuits where operations complete at variable times, or in systems that need to know when computation is finished.",
-      "characteristics": [
-        "**Logic Depth**: O(n) - same as ripple carry adder",
-        "**Area**: Moderate - ripple carry plus completion sensing logic",
-        "**Speed**: O(n) - same as ripple carry, but with completion detection overhead",
-        "**Power**: Moderate - completion sensing adds some overhead",
-        "**Completion Detection**: Hierarchical - bit → group → global",
-        "**Use Case**: Asynchronous circuits, self-timed systems, completion-aware designs"
-      ],
-      "use_cases": [
-        "Asynchronous circuits where operations complete at variable times",
-        "Self-timed systems that need completion signals",
-        "Systems requiring completion-aware computation",
-        "Designs where knowing when computation is finished is critical",
-        "Low-power systems that can shut down after completion",
-        "Educational purposes to understand completion detection"
-      ],
-      "mermaid": "flowchart LR\n  n0[A bus] --> n3[Carry path adder core]\n  n1[B bus] --> n3\n  n2[Cin] --> n3\n\n  n3 --> n4[Sum bus]\n  n3 --> n5[Cout]\n  n3 --> n6[Completion sensing]\n  n6 --> n7[Done completion]",
-      "scaling": [
-        {
-          "width": 8,
-          "area": 57.19,
-          "delay": 0.2985,
-          "freq": 3350.08,
-          "power": 0.0067,
-          "cells": 57
-        },
-        {
-          "width": 16,
-          "area": 111.19,
-          "delay": 0.5537,
-          "freq": 1806.03,
-          "power": 0.0133,
-          "cells": 107
-        },
-        {
-          "width": 32,
-          "area": 217.59,
-          "delay": 1.0642,
-          "freq": 939.67,
-          "power": 0.0263,
-          "cells": 203
-        },
-        {
-          "width": 64,
-          "area": 422.41,
-          "delay": 2.0851,
-          "freq": 479.59,
-          "power": 0.0521,
-          "cells": 395
-        },
-        {
-          "width": 128,
-          "area": 848.01,
-          "delay": 4.127,
-          "freq": 242.31,
-          "power": 0.104,
-          "cells": 779
-        },
-        {
-          "width": 256,
-          "area": 1699.21,
-          "delay": 8.2108,
-          "freq": 121.79,
-          "power": 0.208,
-          "cells": 1547
-        },
-        {
-          "width": 512,
-          "area": 3338.83,
-          "delay": 16.3784,
-          "freq": 61.06,
-          "power": 0.415,
-          "cells": 3083
-        }
-      ],
-      "references": [
-        {
-          "id": "R8",
-          "text": "M. D. Ercegovac and T. Lang, Digital Arithmetic. San Francisco, CA, USA: Morgan Kaufmann, 2003. [Online]. Available: https://www.sciencedirect.com/science/book/9781558607989",
-          "url": "https://www.sciencedirect.com/science/book/9781558607989"
-        },
-        {
-          "id": "R31",
-          "text": "Martin and Hufnagel, \"Conditional-Sum Early Completion Adder Logic,\" IEEE Transactions on Computers, vol. C-29, no. 8, pp. 753-756, Aug. 1980. DOI: 10.1109/TC.1980.1675663",
-          "url": "https://doi.org/10.1109/TC.1980.1675663"
-        },
-        {
-          "id": "R32",
-          "text": "S. M. Nowick, \"Design of a low-latency asynchronous adder using speculative completion,\" IEE Proceedings - Computers and Digital Techniques, vol. 143, no. 5, p. 301, 1996. DOI: 10.1049/ip-cdt:19960704",
-          "url": "https://doi.org/10.1049/ip-cdt:19960704"
-        }
-      ],
-      "complexity": [
-        "**Delay**: arithmetic worst-case often comparable to carry-chain/ripple style unless carry structure is otherwise optimized",
-        "**Area**: `O(N)` plus completion-detection logic overhead",
-        "**Power**: `O(N)` with additional switching in completion network",
-        "Carry Completion Sensing: `307200 um^2`, `16.00 ns`, `62.5 MHz`, `1536.00 mW`",
-        "Carry Chain: `307200 um^2`, `16.00 ns`, `62.5 MHz`, `1536.00 mW`",
-        "CLA: `256000 um^2`, `8.00 ns`, `125.0 MHz`, `1280.00 mW`"
-      ],
-      "impl_notes": [
-        "completion aggregation design impacts control timing and robustness,",
-        "completion logic should be verified under corner-case carry patterns,",
-        "architecture value is strongest when completion is consumed by system policy."
-      ],
+      "impl_notes": "Merged identical Carry Bypass and Carry Skip RTL (BLOCK_SIZE=4). Static topological STA reports 10.0550 ns at 256-bit (20.0773 ns at 512-bit) because block ripple paths feeding skip muxes create static topological false paths without false-path exceptions.",
       "has_sta": true
     },
     {
@@ -808,10 +572,10 @@
       "slug": "db_carry_lookahead",
       "name": "Carry Lookahead",
       "kind": "classical",
-      "area_512": 3543.92,
-      "freq_512_mhz": 60.21,
-      "power_512_mw": 0.468,
-      "delay_512_ns": 16.6072,
+      "area_512": 3908.6,
+      "freq_512_mhz": 143.57,
+      "power_512_mw": 0.513,
+      "delay_512_ns": 6.9653,
       "overview": "The `carry_lookahead_adder` (CLA) is a parameterized Verilog module implementing a grouped carry lookahead adder that computes carries in parallel within groups, significantly reducing delay compared to ripple carry adders. This is the standard carry lookahead adder implementation using XOR-based propagate signals.",
       "characteristics": [
         "**Logic Depth**: O(n/GROUP_SIZE) - much faster than ripple carry",
@@ -831,59 +595,59 @@
       "scaling": [
         {
           "width": 8,
-          "area": 58.25,
-          "delay": 0.3051,
-          "freq": 3277.61,
-          "power": 0.0072,
-          "cells": 57
+          "area": 72.35,
+          "delay": 0.2593,
+          "freq": 3856.54,
+          "power": 0.0085,
+          "cells": 75
         },
         {
           "width": 16,
-          "area": 113.58,
-          "delay": 0.563,
-          "freq": 1776.2,
-          "power": 0.0145,
-          "cells": 109
+          "area": 130.34,
+          "delay": 0.339,
+          "freq": 2949.85,
+          "power": 0.0161,
+          "cells": 127
         },
         {
           "width": 32,
-          "area": 224.24,
-          "delay": 1.0806,
-          "freq": 925.41,
-          "power": 0.0292,
-          "cells": 213
+          "area": 253.76,
+          "delay": 0.5714,
+          "freq": 1750.09,
+          "power": 0.0323,
+          "cells": 249
         },
         {
           "width": 64,
-          "area": 445.55,
-          "delay": 2.1157,
-          "freq": 472.66,
-          "power": 0.0584,
-          "cells": 421
+          "area": 497.42,
+          "delay": 0.974,
+          "freq": 1026.69,
+          "power": 0.0644,
+          "cells": 485
         },
         {
           "width": 128,
-          "area": 888.17,
-          "delay": 4.1859,
-          "freq": 238.9,
-          "power": 0.117,
-          "cells": 837
+          "area": 984.73,
+          "delay": 1.8273,
+          "freq": 547.26,
+          "power": 0.128,
+          "cells": 957
         },
         {
           "width": 256,
-          "area": 1773.42,
-          "delay": 8.3263,
-          "freq": 120.1,
-          "power": 0.234,
-          "cells": 1669
+          "area": 1959.36,
+          "delay": 3.54,
+          "freq": 282.49,
+          "power": 0.257,
+          "cells": 1901
         },
         {
           "width": 512,
-          "area": 3543.92,
-          "delay": 16.6072,
-          "freq": 60.21,
-          "power": 0.468,
-          "cells": 3333
+          "area": 3908.6,
+          "delay": 6.9653,
+          "freq": 143.57,
+          "power": 0.513,
+          "cells": 3789
         }
       ],
       "references": [
@@ -910,11 +674,7 @@
         "RCA: `307200 um^2`, `16.00 ns`, `62.5 MHz`, `1536.00 mW`",
         "CLA: `256000 um^2`, `8.00 ns`, `125.0 MHz`, `1280.00 mW`"
       ],
-      "impl_notes": [
-        "CLA critical path usually shifts from full-width carry ripple to group-carry logic depth,",
-        "wiring and fanout are higher than RCA due to parallel carry term formation,",
-        "group sizing strongly influences area-delay trade-off."
-      ],
+      "impl_notes": "Repaired single-level 4-bit block-CLA with explicit group generate/propagate (G_k/P_k) and intra-block lookahead equations; verified 8-512b + SAT.",
       "has_sta": true
     },
     {
@@ -1258,120 +1018,6 @@
         "critical path usually includes first block carry generation plus downstream mux chain,",
         "duplicated block hardware increases area and dynamic power,",
         "variable block sizing is often used to better balance delay."
-      ],
-      "has_sta": true
-    },
-    {
-      "slug": "db_carry_skip",
-      "name": "Carry Skip",
-      "kind": "classical",
-      "area_512": 3839.71,
-      "freq_512_mhz": 49.81,
-      "power_512_mw": 0.486,
-      "delay_512_ns": 20.0773,
-      "overview": "The `carry_skip_adder` (also known as Carry-Bypass Adder) is a parameterized Verilog module implementing a block-based adder that optimizes carry propagation. When all bits in a block propagate (P[i] = 1 for all i), the carry can skip over the block entirely, avoiding the ripple carry delay through that block. This design provides a good balance between area and speed for medium-width adders.\n\n**Note**: This adder is functionally identical to the carry-bypass adder. The name \"carry-skip\" emphasizes that the carry skips over blocks, while \"carry-bypass\" emphasizes that the carry bypasses blocks. Both terms refer to the same optimization technique.",
-      "characteristics": [
-        "**Logic Depth**: O(n/BLOCK_SIZE) - depends on block size and skip frequency",
-        "**Area**: Moderate - slightly more than ripple carry (skip logic overhead)",
-        "**Speed**: Variable - faster than ripple when skips occur, similar when they don't",
-        "**Power**: Moderate - skip reduces switching when active",
-        "**Wiring**: Simple - block-based structure with minimal routing complexity"
-      ],
-      "use_cases": [
-        "Medium-width adders (16-64 bits) where some patterns benefit from skipping",
-        "Applications with data patterns that frequently have propagating blocks",
-        "Designs requiring moderate speed improvement over ripple carry with minimal area overhead",
-        "Systems where worst-case delay is acceptable but average-case speedup is desired",
-        "Educational purposes to understand block-based adder optimizations"
-      ],
-      "mermaid": "flowchart LR\n  Cin[Cin] --> B0[Block zero ripple]\n  B0 --> M0[Skip mux zero]\n  P0[Block propagate zero] --> M0\n\n  M0 --> B1[Block one ripple]\n  B1 --> M1[Skip mux one]\n  P1[Block propagate one] --> M1\n\n  M1 --> BL[Last block ripple]\n  BL --> ML[Skip mux last]\n  PL[Block propagate last] --> ML\n  ML --> Cout[Cout]\n\n  A[A bus] --> B0\n  B[B bus] --> B0\n  A --> B1\n  B --> B1\n  A --> BL\n  B --> BL",
-      "scaling": [
-        {
-          "width": 8,
-          "area": 58.52,
-          "delay": 0.3516,
-          "freq": 2844.14,
-          "power": 0.007,
-          "cells": 55
-        },
-        {
-          "width": 16,
-          "area": 118.37,
-          "delay": 0.6617,
-          "freq": 1511.26,
-          "power": 0.0146,
-          "cells": 112
-        },
-        {
-          "width": 32,
-          "area": 235.68,
-          "delay": 1.2831,
-          "freq": 779.36,
-          "power": 0.0298,
-          "cells": 220
-        },
-        {
-          "width": 64,
-          "area": 473.75,
-          "delay": 2.5282,
-          "freq": 395.54,
-          "power": 0.0599,
-          "cells": 443
-        },
-        {
-          "width": 128,
-          "area": 950.42,
-          "delay": 5.0326,
-          "freq": 198.7,
-          "power": 0.12,
-          "cells": 891
-        },
-        {
-          "width": 256,
-          "area": 1880.62,
-          "delay": 10.055,
-          "freq": 99.45,
-          "power": 0.241,
-          "cells": 1766
-        },
-        {
-          "width": 512,
-          "area": 3839.71,
-          "delay": 20.0773,
-          "freq": 49.81,
-          "power": 0.486,
-          "cells": 3594
-        }
-      ],
-      "references": [
-        {
-          "id": "R8",
-          "text": "M. D. Ercegovac and T. Lang, Digital Arithmetic. San Francisco, CA, USA: Morgan Kaufmann, 2003. [Online]. Available: https://www.sciencedirect.com/science/book/9781558607989",
-          "url": "https://www.sciencedirect.com/science/book/9781558607989"
-        },
-        {
-          "id": "R17",
-          "text": "P. K. Chan, M. D. F. Schlag, C. D. Thomborson, and V. G. Oklobdzija, \"Delay optimization of carry-skip adders and block carry-lookahead adders,\" in Proceedings 10th IEEE Symposium on Computer Arithmetic, 1991, pp. 154-164. DOI: 10.1109/ARITH.1991.145552",
-          "url": "https://doi.org/10.1109/ARITH.1991.145552"
-        },
-        {
-          "id": "R18",
-          "text": "R. F. Hobson, \"Optimal skip-block considerations for regenerative carry-skip adders,\" IEEE Journal of Solid-State Circuits, vol. 30, no. 9, pp. 1020-1024, 1995. DOI: 10.1109/4.406402",
-          "url": "https://doi.org/10.1109/4.406402"
-        }
-      ],
-      "complexity": [
-        "**Delay**: approximately block ripple plus inter-block skip chain; often modeled as `O(B + N/B)` in first-order design analysis",
-        "**Area**: `O(N)` with additional skip mux and block-propagate logic beyond RCA",
-        "**Wiring/fanout**: moderate; greater than RCA, lower than dense prefix families",
-        "RCA: `307200 um^2`, `16.00 ns`, `62.5 MHz`, `1536.00 mW`",
-        "Carry Skip: `358600 um^2`, `22.00 ns`, `45.5 MHz`, `1793.00 mW`",
-        "CLA: `256000 um^2`, `8.00 ns`, `125.0 MHz`, `1280.00 mW`"
-      ],
-      "impl_notes": [
-        "skip mux depth and block propagate fan-in affect timing materially,",
-        "too-small blocks reduce skip benefit; too-large blocks increase local ripple delay,",
-        "careful block sizing is the key design knob."
       ],
       "has_sta": true
     },
@@ -2182,10 +1828,10 @@
       "slug": "db_ling",
       "name": "Ling",
       "kind": "classical",
-      "area_512": 3543.92,
-      "freq_512_mhz": 60.21,
-      "power_512_mw": 0.468,
-      "delay_512_ns": 16.6072,
+      "area_512": 5083.79,
+      "freq_512_mhz": 180.42,
+      "power_512_mw": 0.611,
+      "delay_512_ns": 5.5425,
       "overview": "The `ling_adder` is a parameterized Verilog module implementing a Ling adder, which is based on a mathematical transformation that can simplify carry computation in certain contexts. The Ling adder uses a different approach to carry propagation that can be optimized for specific hardware implementations. This implementation uses standard sequential carry propagation, while a fully optimized Ling adder would exploit the Ling transformation to reduce logic depth further.\n\n**Note**: This implementation uses sequential carry propagation similar to a basic carry lookahead adder. A fully optimized Ling adder would use the Ling transformation to compute all carries in parallel, reducing logic depth. The mathematical foundation is based on Ling's transformation, but the implementation here is simplified.",
       "characteristics": [
         "**Logic Depth**: O(n) - sequential carry propagation (this implementation)",
@@ -2205,59 +1851,59 @@
       "scaling": [
         {
           "width": 8,
-          "area": 58.25,
-          "delay": 0.3051,
-          "freq": 3277.61,
-          "power": 0.0072,
-          "cells": 57
+          "area": 79.0,
+          "delay": 0.2598,
+          "freq": 3849.11,
+          "power": 0.0089,
+          "cells": 76
         },
         {
           "width": 16,
-          "area": 113.58,
-          "delay": 0.563,
-          "freq": 1776.2,
-          "power": 0.0145,
-          "cells": 109
+          "area": 165.98,
+          "delay": 0.3272,
+          "freq": 3056.23,
+          "power": 0.0189,
+          "cells": 168
         },
         {
           "width": 32,
-          "area": 224.24,
-          "delay": 1.0806,
-          "freq": 925.41,
-          "power": 0.0292,
-          "cells": 213
+          "area": 327.71,
+          "delay": 0.5001,
+          "freq": 1999.6,
+          "power": 0.0383,
+          "cells": 330
         },
         {
           "width": 64,
-          "area": 445.55,
-          "delay": 2.1157,
-          "freq": 472.66,
-          "power": 0.0584,
-          "cells": 421
+          "area": 644.78,
+          "delay": 0.8363,
+          "freq": 1195.74,
+          "power": 0.0765,
+          "cells": 642
         },
         {
           "width": 128,
-          "area": 888.17,
-          "delay": 4.1859,
-          "freq": 238.9,
-          "power": 0.117,
-          "cells": 837
+          "area": 1278.93,
+          "delay": 1.5086,
+          "freq": 662.87,
+          "power": 0.153,
+          "cells": 1266
         },
         {
           "width": 256,
-          "area": 1773.42,
-          "delay": 8.3263,
-          "freq": 120.1,
-          "power": 0.234,
-          "cells": 1669
+          "area": 2547.22,
+          "delay": 2.8533,
+          "freq": 350.47,
+          "power": 0.305,
+          "cells": 2514
         },
         {
           "width": 512,
-          "area": 3543.92,
-          "delay": 16.6072,
-          "freq": 60.21,
-          "power": 0.468,
-          "cells": 3333
+          "area": 5083.79,
+          "delay": 5.5425,
+          "freq": 180.42,
+          "power": 0.611,
+          "cells": 5010
         }
       ],
       "references": [
@@ -2285,11 +1931,7 @@
         "CLA: `256000 um^2`, `8.00 ns`, `125.0 MHz`, `1280.00 mW`",
         "Carry Chain: `307200 um^2`, `16.00 ns`, `62.5 MHz`, `1536.00 mW`"
       ],
-      "impl_notes": [
-        "transformation and reconstruction stages are key for timing behavior,",
-        "correctness validation should stress carry corner patterns,",
-        "performance depends on how well transformed logic maps to target cells."
-      ],
+      "impl_notes": "Repaired 4-bit Ling pseudo-carry recurrence (H_k) with pseudo-carry sum reconstruction; verified 8-512b + SAT.",
       "has_sta": true
     },
     {
@@ -2530,10 +2172,10 @@
       "slug": "db_radix_cla",
       "name": "Radix Cla",
       "kind": "classical",
-      "area_512": 3543.92,
-      "freq_512_mhz": 60.21,
-      "power_512_mw": 0.468,
-      "delay_512_ns": 16.6072,
+      "area_512": 7749.11,
+      "freq_512_mhz": 223.61,
+      "power_512_mw": 0.827,
+      "delay_512_ns": 4.4721,
       "overview": "The `radix_carry_lookahead_adder` is a parameterized Verilog module implementing a radix-based carry lookahead adder that groups bits into fixed-size radix groups (4, 8, 16, or 32 bits). Each group computes carries sequentially using CLA equations, and groups are connected sequentially. Higher radix values reduce delay (fewer groups) but increase area and fanout within each group.",
       "characteristics": [
         "**Logic Depth**: O(n/RADIX_SIZE) - decreases with higher radix",
@@ -2553,59 +2195,59 @@
       "scaling": [
         {
           "width": 8,
-          "area": 58.25,
-          "delay": 0.3051,
-          "freq": 3277.61,
-          "power": 0.0072,
-          "cells": 57
+          "area": 109.86,
+          "delay": 0.2207,
+          "freq": 4531.04,
+          "power": 0.0105,
+          "cells": 114
         },
         {
           "width": 16,
-          "area": 113.58,
-          "delay": 0.563,
-          "freq": 1776.2,
-          "power": 0.0145,
-          "cells": 109
+          "area": 228.76,
+          "delay": 0.3258,
+          "freq": 3069.37,
+          "power": 0.021,
+          "cells": 251
         },
         {
           "width": 32,
-          "area": 224.24,
-          "delay": 1.0806,
-          "freq": 925.41,
-          "power": 0.0292,
-          "cells": 213
+          "area": 499.81,
+          "delay": 0.3453,
+          "freq": 2896.03,
+          "power": 0.0494,
+          "cells": 511
         },
         {
           "width": 64,
-          "area": 445.55,
-          "delay": 2.1157,
-          "freq": 472.66,
-          "power": 0.0584,
-          "cells": 421
+          "area": 1060.01,
+          "delay": 1.2083,
+          "freq": 827.61,
+          "power": 0.104,
+          "cells": 1126
         },
         {
           "width": 128,
-          "area": 888.17,
-          "delay": 4.1859,
-          "freq": 238.9,
-          "power": 0.117,
-          "cells": 837
+          "area": 1980.64,
+          "delay": 1.5229,
+          "freq": 656.64,
+          "power": 0.202,
+          "cells": 2076
         },
         {
           "width": 256,
-          "area": 1773.42,
-          "delay": 8.3263,
-          "freq": 120.1,
-          "power": 0.234,
-          "cells": 1669
+          "area": 3892.91,
+          "delay": 2.5148,
+          "freq": 397.65,
+          "power": 0.411,
+          "cells": 4125
         },
         {
           "width": 512,
-          "area": 3543.92,
-          "delay": 16.6072,
-          "freq": 60.21,
-          "power": 0.468,
-          "cells": 3333
+          "area": 7749.11,
+          "delay": 4.4721,
+          "freq": 223.61,
+          "power": 0.827,
+          "cells": 8232
         }
       ],
       "references": [
@@ -2634,11 +2276,7 @@
         "in this dataset, Radix Cla matches CLA area/power at 512-bit but with lower speed,",
         "Radix Cla values at 4/8/16 bits are reported as zero area/power, so those rows should be treated as incomplete artifacts rather than physical results."
       ],
-      "impl_notes": [
-        "critical path is dominated by block-carry progression and local block logic,",
-        "block sizing controls the delay/area balance,",
-        "larger radix may simplify control but can increase local logic depth."
-      ],
+      "impl_notes": "Repaired Radix-32 parallel-prefix block-CLA with group G/P tree; verified 8-512b + SAT.",
       "has_sta": true
     },
     {
@@ -3101,120 +2739,6 @@
         "sparsity configuration is the central tuning knob,",
         "local carry completion quality strongly affects net timing benefit,",
         "often easier to route than fully dense Kogge-Stone networks."
-      ],
-      "has_sta": true
-    },
-    {
-      "slug": "db_vedic",
-      "name": "Vedic",
-      "kind": "classical",
-      "area_512": 3544.45,
-      "freq_512_mhz": 60.22,
-      "power_512_mw": 0.468,
-      "delay_512_ns": 16.607,
-      "overview": "The `vedic_adder` is a parameterized Verilog module implementing an adder inspired by Vedic mathematics principles, which emphasizes efficient computation through grouping and parallel processing. The implementation uses grouped full adders with optimized carry propagation, balancing parallelism with manageable carry chains. This makes it ideal for medium-width adders where balanced speed/area is desired.",
-      "characteristics": [
-        "**Logic Depth**: O(n/GROUP_SIZE) - faster than ripple, slower than full parallel prefix",
-        "**Area**: Moderate - more than ripple carry, less than full prefix tree",
-        "**Speed**: Good - faster than ripple, slower than full parallel prefix",
-        "**Power**: Moderate - balanced switching activity",
-        "**Group-based**: Processes bits in groups for efficiency"
-      ],
-      "use_cases": [
-        "Medium-width adders (16-64 bits) where balanced speed/area is desired",
-        "Applications requiring good performance without maximum speed",
-        "Systems where group-based processing is beneficial",
-        "Designs requiring parameterized optimization",
-        "Educational purposes to understand group-based adders"
-      ],
-      "mermaid": "flowchart LR\n  A[A bus] --> P0[Partition stage]\n  B[B bus] --> P0\n  Cin[Cin] --> P0\n\n  P0 --> B0[Block adders]\n  B0 --> CMB[Combine and recompose stage]\n  CMB --> S[Sum bus]\n  CMB --> Cout[Cout]",
-      "scaling": [
-        {
-          "width": 8,
-          "area": 58.79,
-          "delay": 0.3051,
-          "freq": 3277.61,
-          "power": 0.0073,
-          "cells": 58
-        },
-        {
-          "width": 16,
-          "area": 114.11,
-          "delay": 0.5629,
-          "freq": 1776.51,
-          "power": 0.0146,
-          "cells": 110
-        },
-        {
-          "width": 32,
-          "area": 224.77,
-          "delay": 1.0804,
-          "freq": 925.58,
-          "power": 0.0292,
-          "cells": 214
-        },
-        {
-          "width": 64,
-          "area": 446.08,
-          "delay": 2.1155,
-          "freq": 472.7,
-          "power": 0.0585,
-          "cells": 422
-        },
-        {
-          "width": 128,
-          "area": 888.71,
-          "delay": 4.1858,
-          "freq": 238.9,
-          "power": 0.117,
-          "cells": 838
-        },
-        {
-          "width": 256,
-          "area": 1773.95,
-          "delay": 8.3262,
-          "freq": 120.1,
-          "power": 0.234,
-          "cells": 1670
-        },
-        {
-          "width": 512,
-          "area": 3544.45,
-          "delay": 16.607,
-          "freq": 60.22,
-          "power": 0.468,
-          "cells": 3334
-        }
-      ],
-      "references": [
-        {
-          "id": "R77",
-          "text": "S. Janwadkar and R. Dhavse, \"Implementation and Performance Evaluation of Novel Line Adder Architecture for Portable Systems: A Vedic Mathematics Approach,\" in 2020 IEEE REGION 10 CONFERENCE (TENCON), 2020, pp. 153-158. DOI: 10.1109/TENCON50793.2020.9293799",
-          "url": "https://doi.org/10.1109/TENCON50793.2020.9293799"
-        },
-        {
-          "id": "R78",
-          "text": "A. Jain, S. Bansal, V. P. Singh, and U. Ghanekar, \"Vedic-Based Squaring Circuit Using Parallel Prefix Adders,\" in 2020 7th International Conference on Signal Processing and Integrated Networks (SPIN), 2020, pp. 248-253. DOI: 10.1109/SPIN48934.2020.9070866",
-          "url": "https://doi.org/10.1109/SPIN48934.2020.9070866"
-        },
-        {
-          "id": "R79",
-          "text": "R. Raj, S. Darsana, and P. Ramesh, \"Performance Analysis of 32-Bit Vedic Multipliers for Different Adder Configurations,\" in 2022 IEEE 19th India Council International Conference (INDICON), 2022, pp. 1-6. DOI: 10.1109/INDICON56171.2022.10040134",
-          "url": "https://doi.org/10.1109/INDICON56171.2022.10040134"
-        }
-      ],
-      "complexity": [
-        "**Delay**: decomposition-chain behavior; practical scaling in this dataset follows linear-style trend",
-        "**Area**: `O(N)` with modular block overhead constants",
-        "**Power**: `O(N)` with switching distributed across decomposed blocks",
-        "Vedic: `256000 um^2`, `16.00 ns`, `62.5 MHz`, `1280.00 mW`",
-        "Ling: `256000 um^2`, `16.00 ns`, `62.5 MHz`, `1280.00 mW`",
-        "CLA: `256000 um^2`, `8.00 ns`, `125.0 MHz`, `1280.00 mW`"
-      ],
-      "impl_notes": [
-        "decomposition granularity is a key design knob,",
-        "block interface correctness is important for carry integrity,",
-        "modular style can aid code reuse and maintainability."
       ],
       "has_sta": true
     },
@@ -5054,7 +4578,7 @@
       "idea_id": 7,
       "name": "Quad-Mode Ladder Hybrid Adder (QMLHA)",
       "kind": "discovered",
-      "joint_rank": 74,
+      "joint_rank": 72,
       "joint_score": 0.6636,
       "nov_score": 3.19,
       "ppa_score": 0.6892,
@@ -5338,7 +4862,7 @@
       "idea_id": 15,
       "name": "Run-Length Adaptive Carry Adder (RLACA)",
       "kind": "discovered",
-      "joint_rank": 68,
+      "joint_rank": 67,
       "joint_score": 0.6684,
       "nov_score": 3.4,
       "ppa_score": 0.6569,
@@ -5835,7 +5359,7 @@
       "idea_id": 5,
       "name": "Tri-Mode Window Hybrid Adder (TMWHA)",
       "kind": "discovered",
-      "joint_rank": 92,
+      "joint_rank": 90,
       "joint_score": 0.632,
       "nov_score": 2.813,
       "ppa_score": 0.7013,
@@ -6119,7 +5643,7 @@
       "idea_id": 2,
       "name": "Predictive Hybrid Select-Bypass Adder (PHSBA)",
       "kind": "discovered",
-      "joint_rank": 88,
+      "joint_rank": 86,
       "joint_score": 0.6452,
       "nov_score": 3.561,
       "ppa_score": 0.5782,
@@ -6261,7 +5785,7 @@
       "idea_id": 24,
       "name": "Confidence-Gated Dual-Path Exact Adder (CGDPEA)",
       "kind": "discovered",
-      "joint_rank": 64,
+      "joint_rank": 63,
       "joint_score": 0.6779,
       "nov_score": 3.229,
       "ppa_score": 0.7099,
@@ -6403,7 +5927,7 @@
       "idea_id": 25,
       "name": "Skew-Polarity Adaptive Triple-Path Adder (SPATPA)",
       "kind": "discovered",
-      "joint_rank": 65,
+      "joint_rank": 64,
       "joint_score": 0.6776,
       "nov_score": 3.238,
       "ppa_score": 0.7075,
@@ -6470,82 +5994,11 @@
       "audit": "Verified under the 4-dimension ADDER contract: full-width functional equivalence (4–512b, m ∈ {2,4,8}, 0 mismatches), structural coupling verified, 8–256b 45 nm Nangate45 STA complete (ABC equivalence-collapsed to 1566.21 µm² at 256b)."
     },
     {
-      "slug": "idea53",
-      "idea_id": 53,
-      "name": "Carry Inertia-Window Tri-Path Adder (CIWTA)",
-      "kind": "discovered",
-      "joint_rank": 62,
-      "joint_score": 0.6785,
-      "nov_score": 3.275,
-      "ppa_score": 0.702,
-      "decision": "incremental",
-      "has_sta": true,
-      "pareto_256": false,
-      "collapsed_cla": true,
-      "area_256": 1566.21,
-      "delay_256_ns": 8.561,
-      "fmax_256_mhz": 116.81,
-      "power_256_mw": 0.199,
-      "adp_256": 13408.32,
-      "pdp_256_pj": 1.7036,
-      "sta_scaling": [
-        {
-          "width": 8,
-          "area": 48.94,
-          "delay": 0.3521,
-          "fmax": 2840.1,
-          "power": 0.006
-        },
-        {
-          "width": 16,
-          "area": 97.89,
-          "delay": 0.6169,
-          "fmax": 1621.01,
-          "power": 0.0122
-        },
-        {
-          "width": 32,
-          "area": 195.78,
-          "delay": 1.1465,
-          "fmax": 872.22,
-          "power": 0.0247
-        },
-        {
-          "width": 64,
-          "area": 391.55,
-          "delay": 2.2057,
-          "fmax": 453.37,
-          "power": 0.0496
-        },
-        {
-          "width": 128,
-          "area": 783.1,
-          "delay": 4.3242,
-          "fmax": 231.26,
-          "power": 0.0995
-        },
-        {
-          "width": 256,
-          "area": 1566.21,
-          "delay": 8.561,
-          "fmax": 116.81,
-          "power": 0.199
-        }
-      ],
-      "title_sub": "CIWTA: Carry Inertia-Window Memory for Exact Tri-Path Block Carry Policy",
-      "purpose": "Exact tri-path adders often choose skip/select/ripple paths from block-local features only. Local-only policies can oscillate across neighboring blocks, especially near score thresholds. This idea asks whether a short score-inertia window can stabilize decisions without altering arithmetic correctness.",
-      "abstract": "This idea introduces a deterministic inertia-window carry policy for exact tri-path block adders. The policy merges local propagate/generate/kill structure with bounded confidence and a short inertia window that blends current and previous block scores. The goal is to reduce abrupt path switching while preserving bit-exact arithmetic behavior. The package is reproducible via typed Python model/tests, parameterized RTL and testbench, deterministic matrix and synthesis sweeps, and one-command orchestration through `idea53/scripts/run_all.sh`.",
-      "motivation": "Block carry tendency is represented by:\n- local structure (`P_cnt`, `G_cnt`, `K_cnt`, transitions, imbalance, entropy),\n- carry continuity (`carry_flip`),\n- bounded confidence memory,\n- inertia-window memory over consecutive block scores.\n\nBlending these terms may smooth mode transitions while keeping exact carry equations.",
-      "core_idea": "For each bit:\n- `p_i = a_i xor b_i`,\n- `g_i = a_i and b_i`,\n- `k_i = not (a_i or b_i)`.\n\nFor each block `k`, define:\n- `imbalance_k = |G_cnt - K_cnt|`,\n- `entropy_k = min(P_cnt, block_width - P_cnt)`,\n- `inertia_k = floor((2*inertia_{k-1} + score_{k-1} + score_k)/4)`,\n- `confidence_k = clip(confidence_{k-1} + delta(score_k), -4, 4)`.\n\nDecision policy:\n- if `P_group = 1` and adjusted score exceeds high threshold: carry-skip (`Cout = Cin`) with exact sum,\n- else if adjusted score exceeds medium threshold: carry-select (`Cin=0/1` precompute and mux),\n- else: ripple.\n\nAll candidate paths are exact; mode policy changes only path selection, not arithmetic outcome.",
-      "novelty_boundary": "This work does **not** claim new adder theory, guaranteed timing gains, or universal area reduction. Novelty is limited to a reproducible carry-policy construction with evidence-backed exactness and synthesis proxy scaling.",
-      "audit": "Verified under the 4-dimension ADDER contract: full-width functional equivalence (4–512b, m ∈ {2,4,8}, 0 mismatches), structural coupling verified, 8–256b 45 nm Nangate45 STA complete (ABC equivalence-collapsed to 1566.21 µm² at 256b)."
-    },
-    {
       "slug": "idea86",
       "idea_id": 86,
       "name": "Stability Hysteresis Triple-Path Adder (SHTA)",
       "kind": "discovered",
-      "joint_rank": 67,
+      "joint_rank": 66,
       "joint_score": 0.6737,
       "nov_score": 3.19,
       "ppa_score": 0.7094,
@@ -6616,7 +6069,7 @@
       "idea_id": 92,
       "name": "IDEA 92 - Polarity-Biased Carry-Increment Adder",
       "kind": "discovered",
-      "joint_rank": 91,
+      "joint_rank": 89,
       "joint_score": 0.6376,
       "nov_score": 3.492,
       "ppa_score": 0.5769,
@@ -6687,7 +6140,7 @@
       "idea_id": 8,
       "name": "Pentamode Stratified Hybrid Adder (PSHA)",
       "kind": "discovered",
-      "joint_rank": 90,
+      "joint_rank": 88,
       "joint_score": 0.6395,
       "nov_score": 3.025,
       "ppa_score": 0.674,
@@ -6758,7 +6211,7 @@
       "idea_id": 83,
       "name": "Margin-Weighted Triplepath Skip Adder (MWTSA)",
       "kind": "discovered",
-      "joint_rank": 72,
+      "joint_rank": 71,
       "joint_score": 0.6651,
       "nov_score": 3.105,
       "ppa_score": 0.7091,
@@ -6829,7 +6282,7 @@
       "idea_id": 64,
       "name": "Dual-Window Momentum Carry Adder (DWMCA)",
       "kind": "discovered",
-      "joint_rank": 70,
+      "joint_rank": 69,
       "joint_score": 0.6665,
       "nov_score": 3.155,
       "ppa_score": 0.702,
@@ -6900,7 +6353,7 @@
       "idea_id": 84,
       "name": "Variance-Guarded Triplepath Skip Adder (VGTSA)",
       "kind": "discovered",
-      "joint_rank": 71,
+      "joint_rank": 70,
       "joint_score": 0.6653,
       "nov_score": 3.143,
       "ppa_score": 0.702,
@@ -6971,7 +6424,7 @@
       "idea_id": 73,
       "name": "Confidence-Gated Carry Consensus Adder (CGCCA)",
       "kind": "discovered",
-      "joint_rank": 69,
+      "joint_rank": 68,
       "joint_score": 0.6675,
       "nov_score": 3.113,
       "ppa_score": 0.7125,
@@ -7038,82 +6491,11 @@
       "audit": "Verified under the 4-dimension ADDER contract: full-width functional equivalence (4–512b, m ∈ {2,4,8}, 0 mismatches), structural coupling verified, 8–256b 45 nm Nangate45 STA complete (non-collapsed distinct silicon topology at 256b)."
     },
     {
-      "slug": "idea70",
-      "idea_id": 70,
-      "name": "Hysteretic Phase Fusion Adder (HPFA)",
-      "kind": "discovered",
-      "joint_rank": 73,
-      "joint_score": 0.6645,
-      "nov_score": 3.135,
-      "ppa_score": 0.702,
-      "decision": "incremental",
-      "has_sta": true,
-      "pareto_256": false,
-      "collapsed_cla": true,
-      "area_256": 1566.21,
-      "delay_256_ns": 8.561,
-      "fmax_256_mhz": 116.81,
-      "power_256_mw": 0.199,
-      "adp_256": 13408.32,
-      "pdp_256_pj": 1.7036,
-      "sta_scaling": [
-        {
-          "width": 8,
-          "area": 48.94,
-          "delay": 0.3521,
-          "fmax": 2840.1,
-          "power": 0.006
-        },
-        {
-          "width": 16,
-          "area": 97.89,
-          "delay": 0.6169,
-          "fmax": 1621.01,
-          "power": 0.0122
-        },
-        {
-          "width": 32,
-          "area": 195.78,
-          "delay": 1.1465,
-          "fmax": 872.22,
-          "power": 0.0247
-        },
-        {
-          "width": 64,
-          "area": 391.55,
-          "delay": 2.2057,
-          "fmax": 453.37,
-          "power": 0.0496
-        },
-        {
-          "width": 128,
-          "area": 783.1,
-          "delay": 4.3242,
-          "fmax": 231.26,
-          "power": 0.0995
-        },
-        {
-          "width": 256,
-          "area": 1566.21,
-          "delay": 8.561,
-          "fmax": 116.81,
-          "power": 0.199
-        }
-      ],
-      "title_sub": "HPFA: Quorum-Weighted Phase/Inertia Carry Policy for Exact Block Addition",
-      "purpose": "Block-adaptive carry strategies can oscillate between modes when neighboring blocks show small and rapidly changing local carry signals. The design question is whether a lightweight quorum-plus-inertia policy can smooth these decisions while preserving exact arithmetic outputs.",
-      "abstract": "This idea introduces a block carry-control policy that fuses local quorum structure (`P/G/K` density), short-term score dynamics, bounded inertia memory, and periodic phase bias to stabilize path selection between exact ripple, carry-select, and skip-equivalent carry forwarding. The contribution is a reproducible implementation package with typed Python model/tests, parameterized RTL and deterministic testbench, full width/block sweep, full Yosys synthesis sweep, and synthesis plotting artifacts under `idea70/out/`.",
-      "motivation": "HPFA combines:\n- local `P/G/K` statistics and group-propagate detection,\n- a quorum indicator from dominant generate/kill density,\n- score trend (`delta`) and acceleration (`accel`),\n- bounded inertia state in `[-6, 6]`,\n- periodic phase bias based on block index modulo 4,\n- sticky carry-select behavior to avoid chattering mode flips.\n\nThe objective is implementation-level policy robustness under exact arithmetic constraints, not new carry identities.",
-      "core_idea": "For block `k` and bit `i`:\n- `p_i = a_i xor b_i`,\n- `g_i = a_i and b_i`,\n- `k_i = not (a_i or b_i)`.\n\nDerived terms:\n- `bias_k = G_cnt - K_cnt`,\n- `quorum_k = 1 if 2*max(G_cnt, K_cnt) >= block_bits else 0`,\n- `score_core_k = P_cnt + |bias_k| + 2*quorum_k`,\n- `delta_k = score_core_k - score_core_(k-1)`,\n- `accel_k = delta_k - delta_(k-1)`,\n- `phase_k in {+2, -1}` by `(k mod 4)`,\n- `fused_score_k = score_core_k + delta_k + accel_k + inertia_k + phase_k`.\n\nPolicy:\n- high score + full propagate -> skip-equivalent carry pass-through,\n- medium score or sticky-select -> carry-select (`cin=0/1` precompute + mux),\n- otherwise -> ripple carry within block.\n\nAll candidate paths are exact, so arithmetic correctness is preserved.",
-      "novelty_boundary": "This idea does **not** claim new arithmetic equations, universal timing/power gains, or global superiority over other adder families. Novelty is limited to a reproducible quorum-weighted phase/inertia block policy that selects among exact carry-evaluation paths.",
-      "audit": "Verified under the 4-dimension ADDER contract: full-width functional equivalence (4–512b, m ∈ {2,4,8}, 0 mismatches), structural coupling verified, 8–256b 45 nm Nangate45 STA complete (ABC equivalence-collapsed to 1566.21 µm² at 256b)."
-    },
-    {
       "slug": "idea17",
       "idea_id": 17,
       "name": "Carry-Polarity Runlength Gated Hybrid Adder (CPRGHA)",
       "kind": "discovered",
-      "joint_rank": 76,
+      "joint_rank": 74,
       "joint_score": 0.6594,
       "nov_score": 3.045,
       "ppa_score": 0.7097,
@@ -7184,7 +6566,7 @@
       "idea_id": 72,
       "name": "Carry Bypass-Select Fusion Adder (CBSFA)",
       "kind": "discovered",
-      "joint_rank": 80,
+      "joint_rank": 78,
       "joint_score": 0.6547,
       "nov_score": 2.998,
       "ppa_score": 0.7099,
@@ -7255,7 +6637,7 @@
       "idea_id": 66,
       "name": "Hysteretic Phase Momentum Adder (HPMA)",
       "kind": "discovered",
-      "joint_rank": 78,
+      "joint_rank": 76,
       "joint_score": 0.658,
       "nov_score": 3.07,
       "ppa_score": 0.702,
@@ -7326,7 +6708,7 @@
       "idea_id": 82,
       "name": "Threshold-Balanced Triplepath Skip Adder (TBTSA)",
       "kind": "discovered",
-      "joint_rank": 83,
+      "joint_rank": 81,
       "joint_score": 0.6525,
       "nov_score": 2.98,
       "ppa_score": 0.7089,
@@ -7397,7 +6779,7 @@
       "idea_id": 62,
       "name": "Hysteretic Confidence Carry Adder (HCCA)",
       "kind": "discovered",
-      "joint_rank": 79,
+      "joint_rank": 77,
       "joint_score": 0.655,
       "nov_score": 3.04,
       "ppa_score": 0.702,
@@ -7468,7 +6850,7 @@
       "idea_id": 95,
       "name": "Confidence-Window Carry-Fusion Adder (CWCFA)",
       "kind": "discovered",
-      "joint_rank": 82,
+      "joint_rank": 80,
       "joint_score": 0.6538,
       "nov_score": 3.02,
       "ppa_score": 0.7036,
@@ -7539,7 +6921,7 @@
       "idea_id": 28,
       "name": "Carry-Run Adaptive Select-Bypass Adder (CRASBA)",
       "kind": "discovered",
-      "joint_rank": 84,
+      "joint_rank": 82,
       "joint_score": 0.6504,
       "nov_score": 2.965,
       "ppa_score": 0.7077,
@@ -7610,7 +6992,7 @@
       "idea_id": 85,
       "name": "Confidence Dual-Mode Bypass Adder (CDBA)",
       "kind": "discovered",
-      "joint_rank": 85,
+      "joint_rank": 83,
       "joint_score": 0.6485,
       "nov_score": 2.938,
       "ppa_score": 0.7094,
@@ -7681,7 +7063,7 @@
       "idea_id": 91,
       "name": "Density-Aware Carry-Select Adder (DACSA)",
       "kind": "discovered",
-      "joint_rank": 87,
+      "joint_rank": 85,
       "joint_score": 0.6458,
       "nov_score": 2.91,
       "ppa_score": 0.7095,
@@ -7752,7 +7134,7 @@
       "idea_id": 81,
       "name": "Polarity-Hysteresis Dualpath Skip Adder (PHDSA)",
       "kind": "discovered",
-      "joint_rank": 86,
+      "joint_rank": 84,
       "joint_score": 0.647,
       "nov_score": 2.938,
       "ppa_score": 0.7063,
@@ -7823,7 +7205,7 @@
       "idea_id": 50,
       "name": "Carry Resonance-Window Tri-Path Adder (CRWTA)",
       "kind": "discovered",
-      "joint_rank": 89,
+      "joint_rank": 87,
       "joint_score": 0.645,
       "nov_score": 2.94,
       "ppa_score": 0.702,
@@ -7894,7 +7276,7 @@
       "idea_id": 1,
       "name": "Adaptive Block Bypass Adder (ABBA)",
       "kind": "discovered",
-      "joint_rank": 81,
+      "joint_rank": 79,
       "joint_score": 0.6541,
       "nov_score": 3.11,
       "ppa_score": 0.6862,
@@ -7965,7 +7347,7 @@
       "idea_id": 6,
       "name": "Quorum-Gated Dual-Path Adder (QGDA)",
       "kind": "discovered",
-      "joint_rank": 97,
+      "joint_rank": 95,
       "joint_score": 0.6022,
       "nov_score": 3.12,
       "ppa_score": 0.5804,
@@ -8036,7 +7418,7 @@
       "idea_id": 69,
       "name": "Entropy Drift Quorum Adder (EDQA)",
       "kind": "discovered",
-      "joint_rank": 94,
+      "joint_rank": 92,
       "joint_score": 0.6265,
       "nov_score": 2.755,
       "ppa_score": 0.702,
@@ -8103,82 +7485,11 @@
       "audit": "Verified under the 4-dimension ADDER contract: full-width functional equivalence (4–512b, m ∈ {2,4,8}, 0 mismatches), structural coupling verified, 8–256b 45 nm Nangate45 STA complete (ABC equivalence-collapsed to 1566.21 µm² at 256b)."
     },
     {
-      "slug": "idea74",
-      "idea_id": 74,
-      "name": "Dual-Path Carry Fusion Adder (DPCFA)",
-      "kind": "discovered",
-      "joint_rank": 98,
-      "joint_score": 0.5919,
-      "nov_score": 2.37,
-      "ppa_score": 0.7099,
-      "decision": "incremental",
-      "has_sta": true,
-      "pareto_256": false,
-      "collapsed_cla": true,
-      "area_256": 1566.21,
-      "delay_256_ns": 8.2597,
-      "fmax_256_mhz": 121.07,
-      "power_256_mw": 0.199,
-      "adp_256": 12936.42,
-      "pdp_256_pj": 1.6437,
-      "sta_scaling": [
-        {
-          "width": 8,
-          "area": 48.94,
-          "delay": 0.3474,
-          "fmax": 2878.53,
-          "power": 0.006
-        },
-        {
-          "width": 16,
-          "area": 97.89,
-          "delay": 0.6074,
-          "fmax": 1646.36,
-          "power": 0.0122
-        },
-        {
-          "width": 32,
-          "area": 195.78,
-          "delay": 1.119,
-          "fmax": 893.66,
-          "power": 0.0247
-        },
-        {
-          "width": 64,
-          "area": 391.55,
-          "delay": 2.134,
-          "fmax": 468.6,
-          "power": 0.0496
-        },
-        {
-          "width": 128,
-          "area": 783.1,
-          "delay": 4.2046,
-          "fmax": 237.83,
-          "power": 0.0995
-        },
-        {
-          "width": 256,
-          "area": 1566.21,
-          "delay": 8.2597,
-          "fmax": 121.07,
-          "power": 0.199
-        }
-      ],
-      "title_sub": "DPCFA: Hysteresis-Guided Fusion of Increment, Select, and Ripple Carry Paths",
-      "purpose": "Pure carry-select introduces duplicated path computation in every block, while pure ripple may suffer from long carry dependency. Existing block hybrids still require stable policy switching when local bit statistics change. The question here is whether a lightweight hysteresis policy can switch among exact increment/select/ripple resolution modes without breaking arithmetic correctness.",
-      "abstract": "This idea packages a block adder policy that dynamically selects among ripple, carry-select, and increment-biased carry resolution while preserving exact arithmetic outputs. The contribution is implementation-and-evidence focused: typed Python model and tests, parameterized RTL and deterministic testbench, deterministic matrix sweep, full Yosys width sweep, synthesis plotting, and one-command reproducibility via `idea74/scripts/run_all.sh`.",
-      "motivation": "DPCFA targets robust exact behavior with bounded policy complexity:\n- uses local `P/G/K` population terms to estimate carry behavior,\n- keeps a 3-state mode (`ripple`, `select`, `increment`) with hysteresis,\n- uses sticky memory to avoid rapid mode oscillation between adjacent blocks,\n- computes exact sums/carry through deterministic block equations.\n\nThe goal is reproducible policy behavior and synthesis-traceable scaling, not new carry theory.",
-      "core_idea": "Per block:\n- `p_i = a_i xor b_i`,\n- `g_i = a_i and b_i`,\n- `k_i = not (a_i or b_i)`.\n\nPolicy indicators:\n- `propagate_group = 1` if all block bits propagate,\n- `imbalance = |G_cnt - K_cnt|`,\n- `increment_score = P_cnt + I(imbalance <= 1) * 2 + I(cin=1)`,\n- `select_score = P_cnt + min(G_cnt, K_cnt) + sticky`.\n\nMode policy:\n- high increment score -> increment-biased mode,\n- medium select score or sticky state -> carry-select precompute path,\n- otherwise -> ripple path.\n\nAll selected paths remain exact against the integer-add baseline.",
-      "novelty_boundary": "This idea does **not** claim new arithmetic identities, universal timing wins, or power improvements. Novelty is limited to a reproducible policy-level fusion of exact increment/select/ripple decisions and explicit evidence reporting.",
-      "audit": "Verified under the 4-dimension ADDER contract: full-width functional equivalence (4–512b, m ∈ {2,4,8}, 0 mismatches), structural coupling verified, 8–256b 45 nm Nangate45 STA complete (ABC equivalence-collapsed to 1566.21 µm² at 256b)."
-    },
-    {
       "slug": "idea18",
       "idea_id": 18,
       "name": "Carry-Signature Score Gated Hybrid Adder (CSSGHA)",
       "kind": "discovered",
-      "joint_rank": 100,
+      "joint_rank": 97,
       "joint_score": 0.5213,
       "nov_score": 2.325,
       "ppa_score": 0.5775,
@@ -9882,7 +9193,7 @@
       "idea_id": 42,
       "name": "Carry Hysteresis Dual-Memory Tri-Path Adder (CHDMTA)",
       "kind": "discovered",
-      "joint_rank": 63,
+      "joint_rank": 62,
       "joint_score": 0.678,
       "nov_score": 3.27,
       "ppa_score": 0.702,
@@ -9953,7 +9264,7 @@
       "idea_id": 98,
       "name": "Entropy-Window Carry-Fusion Adder (EWCFA)",
       "kind": "discovered",
-      "joint_rank": 66,
+      "joint_rank": 65,
       "joint_score": 0.676,
       "nov_score": 3.248,
       "ppa_score": 0.7024,
@@ -10024,7 +9335,7 @@
       "idea_id": 13,
       "name": "Entropy-Guided Dual-Path Block Adder",
       "kind": "discovered",
-      "joint_rank": 93,
+      "joint_rank": 91,
       "joint_score": 0.6282,
       "nov_score": 3.195,
       "ppa_score": 0.6175,
@@ -10095,7 +9406,7 @@
       "idea_id": 58,
       "name": "Consensus-Window Carry Adder (CWCA)",
       "kind": "discovered",
-      "joint_rank": 75,
+      "joint_rank": 73,
       "joint_score": 0.6633,
       "nov_score": 3.123,
       "ppa_score": 0.702,
@@ -10166,7 +9477,7 @@
       "idea_id": 41,
       "name": "Carry Hysteresis-Entropy Tri-Path Adder (CHETA)",
       "kind": "discovered",
-      "joint_rank": 77,
+      "joint_rank": 75,
       "joint_score": 0.6585,
       "nov_score": 3.075,
       "ppa_score": 0.702,
@@ -10237,7 +9548,7 @@
       "idea_id": 48,
       "name": "Carry Saturation-Memory Tri-Path Adder (CSM-TPA)",
       "kind": "discovered",
-      "joint_rank": 95,
+      "joint_rank": 93,
       "joint_score": 0.6208,
       "nov_score": 2.698,
       "ppa_score": 0.702,
@@ -10308,7 +9619,7 @@
       "idea_id": 54,
       "name": "Dual-Window Carry Fusion Adder (DWCFA)",
       "kind": "discovered",
-      "joint_rank": 96,
+      "joint_rank": 94,
       "joint_score": 0.6028,
       "nov_score": 2.518,
       "ppa_score": 0.702,
@@ -10379,7 +9690,7 @@
       "idea_id": 37,
       "name": "Carry Hysteresis-Entropy Tri-Path Adder (CHETPA)",
       "kind": "discovered",
-      "joint_rank": 99,
+      "joint_rank": 96,
       "joint_score": 0.5874,
       "nov_score": 2.325,
       "ppa_score": 0.7098,

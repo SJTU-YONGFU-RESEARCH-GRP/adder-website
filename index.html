@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ADDER — Open Arithmetic Benchmark & 100-Idea Discovery Platform</title>
+  <title>ADDER — Open Arithmetic Benchmark &amp; Automated Discovery Platform</title>
   <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
@@ -17,7 +17,7 @@
         </div>
         <div class="brand-meta">
           <span class="brand-name">Open Arithmetic Benchmarks</span>
-          <span class="brand-sub">SJTU-YONGFU-RESEARCH-GRP &middot; 29 Classical Baselines &amp; 100 Policy-Driven Adders</span>
+          <span class="brand-sub">SJTU-YONGFU-RESEARCH-GRP &middot; 25 Classical Baselines &amp; 97 Distinct Policy-Driven Adders</span>
         </div>
       </a>
       <div class="header-actions">
@@ -57,23 +57,23 @@
       <div class="kpi-grid">
         <div class="kpi-card accent-cyan">
           <div class="kpi-label">Classical Baselines</div>
-          <div class="kpi-val">29</div>
-          <div class="kpi-sub">5 families across 8–512 bits (203 matched runs)</div>
+          <div class="kpi-val">25</div>
+          <div class="kpi-sub">5 families across 8–512 bits (175 matched runs)</div>
         </div>
         <div class="kpi-card accent-yellow">
-          <div class="kpi-label">Discovered Architectures</div>
-          <div class="kpi-val">100</div>
-          <div class="kpi-sub">Exact hybrid-policy RTL audited 100/100</div>
+          <div class="kpi-label">Distinct Policy Adders</div>
+          <div class="kpi-val">97</div>
+          <div class="kpi-sub">Distinct exact RTLs from 100 generated candidates</div>
         </div>
         <div class="kpi-card accent-purple">
           <div class="kpi-label">Synthesis Collapse @ 256b</div>
-          <div class="kpi-val">78 / 100</div>
-          <div class="kpi-sub">Collapsing to CLA-equivalent gate netlists</div>
+          <div class="kpi-val">75 / 97</div>
+          <div class="kpi-sub">Collapsing to 1566.21 &mu;m&sup2; ripple-like netlists (Flow B)</div>
         </div>
         <div class="kpi-card accent-lime">
           <div class="kpi-label">256-bit Pareto Champions</div>
           <div class="kpi-val">4</div>
-          <div class="kpi-sub">HGGCBA, MECFA, PWCFA &amp; idea22</div>
+          <div class="kpi-sub">HGGCBA, HTPEA, MECFA &amp; MFDTA (Flow B)</div>
         </div>
       </div>
 
@@ -93,10 +93,10 @@
           <button class="filter-btn db-width-btn active" data-width="512">512b</button>
         </div>
         <div class="filter-row">
-          <button class="filter-btn db-family-btn active" data-family="all">All (29)</button>
+          <button class="filter-btn db-family-btn active" data-family="all">All (25)</button>
           <button class="filter-btn db-family-btn" data-family="prefix">Parallel-Prefix (8)</button>
-          <button class="filter-btn db-family-btn" data-family="lookahead">Lookahead &amp; Speculative (7)</button>
-          <button class="filter-btn db-family-btn" data-family="linear">Linear &amp; Block-Carry (6)</button>
+          <button class="filter-btn db-family-btn" data-family="lookahead">Lookahead &amp; Speculative (6)</button>
+          <button class="filter-btn db-family-btn" data-family="linear">Linear &amp; Block-Carry (3)</button>
           <button class="filter-btn db-family-btn" data-family="redundant">Redundant &amp; BCD (4)</button>
           <button class="filter-btn db-family-btn" data-family="tree">Tree &amp; Serial (4)</button>
         </div>
@@ -133,8 +133,8 @@
         </p>
         <div class="toolbar">
           <span style="font-weight:800; font-size:0.86rem;">Dataset:</span>
-          <button class="filter-btn dataset-btn" data-dataset="classical">Classic Designs (29)</button>
-          <button class="filter-btn dataset-btn active" data-dataset="ideas">New Ideas (100)</button>
+          <button class="filter-btn dataset-btn" data-dataset="classical">Classic Designs (25)</button>
+          <button class="filter-btn dataset-btn active" data-dataset="ideas">New Ideas (97)</button>
           <button class="filter-btn dataset-btn" data-dataset="both">Combined (Nangate45)</button>
         </div>
         <div class="toolbar">
@@ -210,8 +210,8 @@
 
       <div class="section-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h2 style="margin:0;">Post-Route 256-bit Physical Signoff</h2>
-          <span class="tag tag-lime">OpenROAD 26Q2 &middot; 0 DRC</span>
+          <h2 style="margin:0;">Post-Route 256-bit Physical Evaluation</h2>
+          <span class="tag tag-lime">OpenROAD 26Q2 &middot; &le;0.02&nbsp;ns Bracket &middot; 0 DRC</span>
         </div>
         <div class="table-wrap" style="margin-top:10px;">
           <table style="font-size:0.78rem;">
@@ -221,7 +221,7 @@
                 <th>Flow</th>
                 <th>Pre Cell Area<br>(&mu;m&sup2;)</th>
                 <th>Des. / Add. Area<br>(&mu;m&sup2;)</th>
-                <th>Routed Delay<br>(ns)</th>
+                <th>T<sub>min</sub><br>(ns)</th>
                 <th>Tot. / Add. Pwr<br>(@100&nbsp;MHz, &mu;W)</th>
                 <th>EDP<sub>add</sub><br>(pJ&middot;ns)</th>
                 <th>WL<br>(&mu;m)</th>
@@ -229,19 +229,20 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>HGGCBA (m=16)</strong></td><td class="mono">SP</td><td class="mono">1969.46</td><td class="mono">5858 / 2098.47</td><td class="mono">1.4000</td><td class="mono">1602.60 / 321.80</td><td class="mono"><strong>4.51</strong></td><td class="mono">62684</td><td class="mono">0</td></tr>
-              <tr><td><strong>MECFA (m=4)</strong></td><td class="mono">DEF</td><td class="mono">1767.84</td><td class="mono">5802 / 2021.60</td><td class="mono">4.8998</td><td class="mono">1599.74 / 274.59</td><td class="mono">13.45</td><td class="mono">58937</td><td class="mono">0</td></tr>
-              <tr><td><strong>PWCFA (m=4)</strong></td><td class="mono">DEF</td><td class="mono">1796.03</td><td class="mono"><strong>5726</strong> / <strong>1965.21</strong></td><td class="mono">7.7484</td><td class="mono"><strong>1571.27</strong> / <strong>242.14</strong></td><td class="mono">18.76</td><td class="mono">59547</td><td class="mono">0</td></tr>
-              <tr><td>Carry Select (CSLA, m=8)</td><td class="mono">SP</td><td class="mono">3206.36</td><td class="mono">7160 / 3373.41</td><td class="mono">1.8000</td><td class="mono">1942.85 / 569.29</td><td class="mono">10.25</td><td class="mono">77516</td><td class="mono">0</td></tr>
-              <tr><td>Knowles [2,2,&hellip;,2,1]</td><td class="mono">SP</td><td class="mono">6732.19</td><td class="mono">10799 / 6966.81</td><td class="mono"><strong>0.6947</strong></td><td class="mono">2354.66 / 918.96</td><td class="mono">6.38</td><td class="mono">177283</td><td class="mono">0</td></tr>
-              <tr><td>Kogge&ndash;Stone</td><td class="mono">SP</td><td class="mono">7423.26</td><td class="mono">11458 / 7621.43</td><td class="mono">0.7300</td><td class="mono">2452.09 / 1013.04</td><td class="mono">7.40</td><td class="mono">199062</td><td class="mono">0</td></tr>
-              <tr><td>Carry Lookahead (CLA, m=4)</td><td class="mono">SP</td><td class="mono">1773.42</td><td class="mono">5957 / 2181.20</td><td class="mono">6.8000</td><td class="mono">1670.95 / 327.93</td><td class="mono">22.30</td><td class="mono">63669</td><td class="mono">0</td></tr>
-              <tr><td>Ripple Carry (RCA)</td><td class="mono">SP</td><td class="mono"><strong>1699.21</strong></td><td class="mono">5810 / 2020.80</td><td class="mono">6.8000</td><td class="mono">1653.32 / 301.09</td><td class="mono">20.47</td><td class="mono"><strong>58489</strong></td><td class="mono">0</td></tr>
+              <tr><td><strong>HGGCBA (m*=16)</strong></td><td class="mono">SP</td><td class="mono">1969.46</td><td class="mono">5963 / 2193.17</td><td class="mono">1.35</td><td class="mono">1628.19 / 338.27</td><td class="mono"><strong>4.57</strong></td><td class="mono">62870</td><td class="mono">0</td></tr>
+              <tr><td><strong>MECFA (m=4)</strong></td><td class="mono">DEF</td><td class="mono">1767.84</td><td class="mono">5836 / 2058.57</td><td class="mono">4.88</td><td class="mono">1603.98 / 282.25</td><td class="mono">13.77</td><td class="mono">59067</td><td class="mono">0</td></tr>
+              <tr><td><strong>PWCFA (m=4)</strong></td><td class="mono">DEF</td><td class="mono">1796.03</td><td class="mono"><strong>5775</strong> / <strong>2018.67</strong></td><td class="mono">7.44</td><td class="mono"><strong>1581.04</strong> / <strong>254.02</strong></td><td class="mono">18.90</td><td class="mono">59812</td><td class="mono">0</td></tr>
+              <tr><td>Carry Generate Propagate (CGP, m*=8)</td><td class="mono">SP</td><td class="mono">2140.77</td><td class="mono">6188 / 2409.69</td><td class="mono">1.35</td><td class="mono">1742.15 / 392.79</td><td class="mono">5.30</td><td class="mono">66676</td><td class="mono">0</td></tr>
+              <tr><td>Carry Select (CSLA, m*=16)</td><td class="mono">SP</td><td class="mono">3244.40</td><td class="mono">7397 / 3612.55</td><td class="mono">1.53</td><td class="mono">1953.94 / 588.61</td><td class="mono">9.01</td><td class="mono">78167</td><td class="mono">0</td></tr>
+              <tr><td>Knowles [2,2,&hellip;,2,1]</td><td class="mono">SP</td><td class="mono">6732.19</td><td class="mono">11865 / 8035.06</td><td class="mono"><strong>0.66</strong></td><td class="mono">2467.43 / 1040.32</td><td class="mono">6.87</td><td class="mono">181458</td><td class="mono">0</td></tr>
+              <tr><td>Kogge&ndash;Stone</td><td class="mono">SP</td><td class="mono">7423.26</td><td class="mono">12369 / 8533.01</td><td class="mono">0.68</td><td class="mono">2540.28 / 1114.39</td><td class="mono">7.58</td><td class="mono">199580</td><td class="mono">0</td></tr>
+              <tr><td>Ripple Carry (RCA)</td><td class="mono">SP</td><td class="mono">1699.21</td><td class="mono">5904 / 2131.99</td><td class="mono">6.42</td><td class="mono">1659.28 / 329.73</td><td class="mono">21.17</td><td class="mono">58791</td><td class="mono">0</td></tr>
+              <tr><td>Ripple Carry (RCA, Flow B)</td><td class="mono">DEF</td><td class="mono"><strong>1558.76</strong></td><td class="mono">5845 / 2069.21</td><td class="mono">6.53</td><td class="mono">1662.06 / 329.93</td><td class="mono">21.54</td><td class="mono"><strong>57450</strong></td><td class="mono">0</td></tr>
             </tbody>
           </table>
         </div>
         <p style="font-size:0.78rem; color:#444; margin:10px 0 0;">
-          Identical pre/post synthesized netlist per row; unified 50% floorplan utilization, 0.55 global-placement density, <code>repair_design</code> + <code>repair_timing -setup</code>, strict 4-decimal WNS &ge; 0, OpenRCX extraction, and 1,005-vector VCD (seed <code>32'h20260401</code>, 1004/0 functional checks). Shared wrapper adds 770 <code>DFF_X1</code> cells (3481.94–3482.47&nbsp;&mu;m&sup2;), 124–129 CTS cells (238.60–284.89&nbsp;&mu;m&sup2;), and 37.97–69.21&nbsp;&mu;m&sup2; of tapcells (included in Design Area). Pre-layout Cell Area includes <code>hilomap</code> tie cells.
+          Identical pre/post synthesized netlist per row; block sizes <em>m*</em> selected by minimum 256-bit pre-layout delay; unified 50% floorplan utilization, 0.55 global-placement density, <code>repair_design</code> + <code>repair_timing -setup</code>, bisected minimum passing period <em>T</em><sub>min</sub> (&le;0.02&nbsp;ns bracket, WNS &ge; 0, 0 router-reported DRC), OpenRCX extraction, and 1,005-vector VCD (seed <code>32'h20260401</code>, 1004/0 functional checks). Matched-<em>m</em> sensitivity: CGP (<em>m</em>=16) closes at 1.31&nbsp;ns with EDP<sub>add</sub> = 5.18&nbsp;pJ&middot;ns. At matched 7.80&nbsp;ns, PWCFA (240.98&nbsp;&mu;W) matches RCA Flow B (242.64&nbsp;&mu;W) at 12.5% larger adder area.
         </p>
       </div>
     </section>
@@ -251,7 +252,7 @@
       <div class="section-card">
         <h2>New Ideas — Customizable Joint PPA + Novelty Leaderboard</h2>
         <p class="section-sub">
-          Adjust the bit width and normalized weights below to explore how <strong>Novelty</strong>, <strong>Speed (1/Delay)</strong>, <strong>Area</strong>, and <strong>Power</strong> shift the ranking across all 100 ideas.
+          Adjust the bit width and normalized weights below to explore how <strong>Novelty</strong>, <strong>Speed (1/Delay)</strong>, <strong>Area</strong>, and <strong>Power</strong> shift the ranking across all 97 distinct architectures.
         </p>
         <div style="background:var(--paper); border:2px solid var(--ink); border-radius:10px; padding:14px 16px; margin-bottom:16px;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
@@ -290,16 +291,16 @@
         </div>
         <div class="toolbar">
           <span style="font-weight:800; font-size:0.84rem;">STA Width:</span>
-          <button class="filter-btn ideas-width-btn" data-width="8">8b (100)</button>
-          <button class="filter-btn ideas-width-btn" data-width="16">16b (100)</button>
-          <button class="filter-btn ideas-width-btn" data-width="32">32b (100)</button>
-          <button class="filter-btn ideas-width-btn" data-width="64">64b (100)</button>
-          <button class="filter-btn ideas-width-btn" data-width="128">128b (100)</button>
-          <button class="filter-btn ideas-width-btn active" data-width="256">256b (100)</button>
+          <button class="filter-btn ideas-width-btn" data-width="8">8b (97)</button>
+          <button class="filter-btn ideas-width-btn" data-width="16">16b (97)</button>
+          <button class="filter-btn ideas-width-btn" data-width="32">32b (97)</button>
+          <button class="filter-btn ideas-width-btn" data-width="64">64b (97)</button>
+          <button class="filter-btn ideas-width-btn" data-width="128">128b (97)</button>
+          <button class="filter-btn ideas-width-btn active" data-width="256">256b (97)</button>
         </div>
         <div class="toolbar">
           <input id="ideas-search" class="search-input" type="text" placeholder="Search architecture or ID (e.g., HGGCBA, MECFA, idea3, Hysteresis)...">
-          <button class="filter-btn active" data-filter="all">All (100)</button>
+          <button class="filter-btn active" data-filter="all">All (97)</button>
           <button class="filter-btn" data-filter="novel">Novel</button>
           <button class="filter-btn" data-filter="pareto">Pareto</button>
           <button class="filter-btn" data-filter="noncollapsed">Non-Collapsed</button>
@@ -347,7 +348,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h2 style="margin:0;">Common Policy-Driven Adder Architecture &amp; Keyword Taxonomy</h2>
           <div style="display:flex; gap:8px; align-items:center;">
-            <span class="tag tag-cyan">100 Policy Adders</span>
+            <span class="tag tag-cyan">97 Distinct Policy Adders</span>
             <button class="btn-mini" onclick="exportChartSvg('#taxonomy-arch-svg', 'adder_policy_architecture.svg')">Export SVG</button>
           </div>
         </div>

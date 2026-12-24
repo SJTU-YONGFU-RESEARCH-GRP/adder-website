@@ -19,12 +19,8 @@ const CLASSICAL_FAMILY = {
   db_carry_generate_propagate: 'lookahead',
   db_carry_select: 'lookahead',
   db_conditional_sum: 'lookahead',
-  db_vedic: 'lookahead',
   db_ripple_carry: 'linear',
-  db_carry_chain: 'linear',
   db_carry_bypass: 'linear',
-  db_carry_skip: 'linear',
-  db_carry_completion_sensing: 'linear',
   db_manchester: 'linear',
   db_carry_save: 'redundant',
   db_redundant_binary: 'redundant',
@@ -1252,11 +1248,11 @@ if (topBtn) {
 
 // 5-Step Guided Tour
 const TOUR_STEPS = [
-  { tab: 'database', sel: '#tab-database .kpi-grid', title: '1/5 Benchmark Overview', body: 'Explore 29 classical adder baselines (8–512 bits) and 100 policy-driven architectures synthesized under a matched 45 nm Nangate45 + OpenSTA 3.1.0 flow.' },
+  { tab: 'database', sel: '#tab-database .kpi-grid', title: '1/5 Benchmark Overview', body: 'Explore 25 distinct classical adder baselines (8–512 bits) and 97 distinct policy-driven architectures (from 100 generated candidates) under a matched 45 nm Nangate45 + OpenSTA 3.1.0 flow.' },
   { tab: 'database', sel: '#db-table', title: '2/5 Classic Design Matrix', body: 'Switch between 8-bit and 512-bit widths, filter by arithmetic family, sort any PPA column, or click any architecture to view its block diagram and Verilog RTL.' },
-  { tab: 'ideas', sel: '#tab-ideas .section-card', title: '3/5 Joint PPA + Novelty Leaderboard', body: 'Adjust the Novelty, Speed, Area, and Power weights or choose a preset to see how rankings shift across all 100 discovered architectures.' },
+  { tab: 'ideas', sel: '#tab-ideas .section-card', title: '3/5 Joint PPA + Novelty Leaderboard', body: 'Adjust the Novelty, Speed, Area, and Power weights or choose a preset to see how rankings shift across all 97 distinct discovered architectures.' },
   { tab: 'benchmarking', sel: '#pareto-chart', title: '4/5 Interactive Pareto Frontier', body: 'Switch axes (Area, Power, Energy/PDP vs. Delay), toggle Log/Linear scales, zoom in, and click any bubble to inspect its metrics and compare.' },
-  { tab: 'taxonomy', sel: '#taxonomy-arch-svg', title: '5/5 Policy-Driven Architecture', body: 'Inspect how local carry features, stateful context, and deterministic control policies compose exact carry-evaluation paths across the 100 ideas.' }
+  { tab: 'taxonomy', sel: '#taxonomy-arch-svg', title: '5/5 Policy-Driven Architecture', body: 'Inspect how local carry features, stateful context, and deterministic control policies compose exact carry-evaluation paths across the 97 distinct designs.' }
 ];
 
 function startTour() {
